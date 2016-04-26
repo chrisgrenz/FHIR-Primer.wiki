@@ -1,0 +1,10 @@
+# FHIR Examples for Extensions
+* Simple extensions - an extension that adds a single element to a resource/type.
+* Complex extensions - extensions with sub-elements.
+* Multi-source extensions - an extension that extends another extension.
+
+# FHIR Examples for Slicing
+* Slicing by value (fixed) - built in elements
+* Slicing by value (fixed) - extensions
+* Slicing by type
+* Slicing by profile
