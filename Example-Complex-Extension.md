@@ -11,6 +11,11 @@ Here we'll create an extension to patient for research authorization with type, 
 <Patient xmlns="http://hl7.org/fhir">
 ...snip...
 	<extension url="http://example.com/fhir/StructureDefinition/patient-research-authorization">
+		<!-- Relative URLs are used for sub-elements -->
+		<!-- DISCUSS: What would an absolute URL be for this sub-element?
+		http://example.com/fhir/StructureDefinition/patient-research-authorization#type - Not an id/anchor?
+		http://example.com/fhir/StructureDefinition/patient-research-authorization/type - Normal URL conversion
+		-->
 		<extension url="type">
 			<valueCode value="Minnesota"/>
 		</extension>
