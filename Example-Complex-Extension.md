@@ -52,7 +52,7 @@ The differential (what's different from Extension):
 	<element>
 		<path value="Element.extension.url" />
 		<name value="type.url" />
-		<!-- This fixes the url attribute in the instance. By convention matches the sub
+		<!-- This fixes the url attribute in the instance. By convention matches the sub-element name -->
 		<fixedUri value="type" />
 	</element>
 	<element>
