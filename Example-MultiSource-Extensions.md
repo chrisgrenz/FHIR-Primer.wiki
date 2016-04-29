@@ -75,6 +75,7 @@ To create a profile with both extensions, simply add them at the appropriate pat
 		</type>
 	</element>
 	<element>
+		<!-- This is for sure legal.  <path value="Patient.extension.value[x].extension" /> may also be legal. -->
 		<path value="Patient.extension.valueBoolean.extension" />
 		<name value="legalCase.valueBoolean.leadCounsel" />
 		<label value="Lead Counsel" />
