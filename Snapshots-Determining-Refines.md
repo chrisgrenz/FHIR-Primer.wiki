@@ -6,8 +6,8 @@ The order of precedence in determines what "refines" a given element:
 
 * _The Root Element Rule_ - the "root" element of each profile refines the root element of the baseDefinition.
 * _A New Type Profile_ - introducing a new type profile (e.g. extension profile)
-* _Type Profile in Parent_ - when a parent (complex) element is type profiled
 * _Element Id_ - match the profile to its base ancestry by path/name
+* _Type Profile in Parent_ - when a parent (complex) element is type profiled
 * _New Slice_ - a new named slice
 * _Type specific version of [x]_ - elementCode refines element[x]
 * _All [x]s refine Element_ - multi-typed elements by rule refine Element
@@ -34,6 +34,13 @@ After implementing element id as defined [here](http://gforge.hl7.org/gf/project
 Matching on element id matches both sliced elements and non-sliced "vanilla" elements both within and above complex types.
 
 ![Element Id]( https://github.com/chrisgrenz/FHIR-Primer/blob/master/media/Snapshot-ElementId.png )
+
+## Type Profile in Parent ##
+If a parent element has a profiled type (e.g. Patient.extension.value[x] where Patient.extension has type.profile set), then the refines should come from the type profile if possible.
+
+Note, because element id is higher priority, the refines only jumps to the type if the element is newly specified.
+
+![Type Profile in Parent]( https://github.com/chrisgrenz/FHIR-Primer/blob/master/media/Snapshot-AncestorTypeProfile.png )
 
 ## New Slice ##
 A newly created named slice introduces a novel element id when it introduces a new name.  These new slices refine what is sliced, either an un-sliced element or another slice in the case of a re-slice.
