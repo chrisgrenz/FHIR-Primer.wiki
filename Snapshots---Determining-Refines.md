@@ -6,13 +6,13 @@ The order of precedence in determines what "refines" a given element:
 
 * _The Root Element Rule_ - the "root" element of each profile refines the root element of the baseDefinition.
 * _A New Type Profile_ - introducing a new type profile (e.g. extension profile)
-* _Element Id_
-* Ancestor profiled type
-New slice (refines parent/slice root)
-Type specific version of [x]
-Element[x] refines Element
-New element (refines type)
-Child of non-profiled type
+* _Type Profile in Parent_ - when a parent (complex) element is type profiled
+* _Element Id_ - match the profile to its base ancestry by path/name
+* _New Slice_ - a new named slice
+* _Type specific version of [x]_ - elementCode refines element[x]
+* _All [x]s refine Element_ - multi-typed elements by rule refine Element
+* _New Element_ - never before seen (specialization)
+* _Child of Complex Type_ - non-profiled vanilla complex type children, e.g. Identifier.system
 
 ## Root Element Rule ##
 
