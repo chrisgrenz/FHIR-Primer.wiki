@@ -15,5 +15,17 @@ The order of precedence in determines what "refines" a given element:
 * _Child of Complex Type_ - non-profiled vanilla complex type children, e.g. Identifier.system
 
 ## Root Element Rule ##
+The root element for the profile cannot be sliced, renamed, type profiled, and always has exactly one type.  The name of this element will either be "Element" (for types) or match the resource name (StructureDefintion.name).  As a result, it may not match any element by path/name in the baseDefintion.
+
+Therefore, the "root element rule" states that the root element of a profile always refines the root element of the base definition.
 
 ![Root Element Rule]( https://github.com/chrisgrenz/FHIR-Primer/blob/master/media/Snapshot-BaseElementRule.png )
+
+## New Type Profile ##
+Any element may have a type profile applied to restrict the element beyond the "vanilla" type definition.  By far the most common use of this feature is to apply an Extension profile to a slice of extension.
+
+When an element has a type profile applied, the type profile is most directly responsible for governing the element and its children (sub-elements).
+
+![New Type Profile]( https://github.com/chrisgrenz/FHIR-Primer/blob/master/media/Snapshot-LocalTypeProfile.png )
+
+
