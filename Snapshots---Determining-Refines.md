@@ -16,3 +16,4 @@ Child of non-profiled type
 
 ## Root Element Rule ##
 
+![Root Element Rule]( https://github.com/chrisgrenz/FHIR-Primer/blob/master/media/Snapshot-BaseElementRule.png )
