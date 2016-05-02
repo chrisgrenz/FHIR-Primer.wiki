@@ -8,3 +8,7 @@
 * Slicing by value (fixed) - extensions
 * Slicing by type
 * Slicing by profile
+
+# Implementer Guidance
+* Merging Element Definitions
+* [[Refines Rules|Snapshots Determining Refines]] - determining what element a profiled element "refines".
