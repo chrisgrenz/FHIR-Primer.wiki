@@ -28,4 +28,9 @@ When an element has a type profile applied, the type profile is most directly re
 
 ![New Type Profile]( https://github.com/chrisgrenz/FHIR-Primer/blob/master/media/Snapshot-LocalTypeProfile.png )
 
+## Element Id ##
+After implementing element id as defined [here](http://gforge.hl7.org/gf/project/fhir/tracker/?action=TrackerItemEdit&tracker_item_id=9843&start=0), an element refines the element in the base definition lineage with the matching element id.
+
+![Element Id]( https://github.com/chrisgrenz/FHIR-Primer/blob/master/media/Snapshot-ElementId.png )
+
 
