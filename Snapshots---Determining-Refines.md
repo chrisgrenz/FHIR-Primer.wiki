@@ -31,6 +31,31 @@ When an element has a type profile applied, the type profile is most directly re
 ## Element Id ##
 After implementing element id as defined [here](http://gforge.hl7.org/gf/project/fhir/tracker/?action=TrackerItemEdit&tracker_item_id=9843&start=0), an element refines the element in the base definition lineage with the matching element id.
 
+Matching on element id matches both sliced elements and non-sliced "vanilla" elements both within and above complex types.
+
 ![Element Id]( https://github.com/chrisgrenz/FHIR-Primer/blob/master/media/Snapshot-ElementId.png )
 
+## New Slice ##
+A newly created named slice introduces a novel element id when it introduces a new name.  These new slices refine what is sliced, either an un-sliced element or another slice in the case of a re-slice.
 
+![New Slice]( https://github.com/chrisgrenz/FHIR-Primer/blob/master/media/Snapshot-NewSlice.png )
+
+## Type Specific Element[x] ##
+Elements with multiple type options are represented in model as name[x] where [x] can be replaced by a type name in a resource instance. The type specific element (e.g. nameBoolean) can also be specified in a profile.  In this case, the type specific element refines the name[x] element.
+
+![Type Specific ElementX]( https://github.com/chrisgrenz/FHIR-Primer/blob/master/media/Snapshot-SpecifiedTypeForX.png )
+
+## Element[x] refines Element ##
+Since multi-type elements cannot refine a single type profile, they should refine the greatest common denominator of those types: Element.
+
+![ElementX refines Element]( https://github.com/chrisgrenz/FHIR-Primer/blob/master/media/Snapshot-ElementXRefinesElement.png )
+
+## New Element ##
+New elements (specializations) as defined by HL7 in the resource definitions refine their types.
+
+![Type Specific ElementX]( https://github.com/chrisgrenz/FHIR-Primer/blob/master/media/Snapshot-NewElement.png )
+
+## Complex Type Children ##
+Since elements are defined using complex types, the children of those types don't appear in the resource structure definitions.  When they appear in profiles, they refine elements from the type definition.
+
+![Type Specific ElementX]( https://github.com/chrisgrenz/FHIR-Primer/blob/master/media/Snapshot-ComplexTypeChild.png )
