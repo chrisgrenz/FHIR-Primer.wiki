@@ -12,3 +12,4 @@
 # Implementer Guidance
 * Merging Element Definitions
 * [[Refines Rules|Snapshots Determining Refines]] - determining what element a profiled element "refines".
+* Type Profiling
