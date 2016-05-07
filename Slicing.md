@@ -24,8 +24,15 @@ The most straightforward way to create a named slice - fix the value of the disc
 
 ??HOW??
 
+Recommend that slicing.discriminator become an element id.
+
 ## Slice by Profile
 
+Slice by profile uses a type profile as the discriminator for each slice.  This implies:
+* The type profiles listed are mutually exclusive since each instance must map to *exactly one* slice.
+* Nothing in the type profile will be evaluated as "not valid" in resource validation - it will simply make the instance not part of the slice (selection vs. validation).
+
+**Patient Profile:**
 ```.xml
 <!-- Declare the slicing -->
 <element>
@@ -51,6 +58,7 @@ This slice then refers to the profile `http://example.com/fhir/SD/patient-mdm-id
 
 Or, just fix a value there:
 
+**Identifier Profile:**
 ```.xml
 <element>
 	<path value="Element.system" />
