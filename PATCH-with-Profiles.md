@@ -21,3 +21,161 @@ However, if one wants to govern the PATCH process using the FHIR type system, we
  * The PATCH profile - must be valid *excepting* max=0 constraint (since the patch will dis-allow elements present in the merged document).
  * All profiles in both meta.profile lists. Profiles no longer valid from the original resource are removed. Profiles invalid from the PATCHed resource (again ignoring max=0) are errors (the resulting resource MUST be valid as the client intends).
 
+# Examples #
+
+## The Original Resource ##
+A valid Patient resource that also conforms to other profile(s).
+
+```.xml
+<Patient xmlns="http://hl7.org/fhir">
+	<meta>
+		<!-- Assume versionId, lastUpdated, etc. -->
+		<profile value="http://hl7.org/fhir/StructureDefinition/Patient"/>
+		<profile value="http://example.com/fhir/SD/my-patient-profile"/>
+	</meta>
+	<telecom>
+		<system value="email"/>
+		<value value="testing.annet@example.com"/>
+		<use value="work"/>
+	</telecom>    
+	<telecom>
+		<system value="pager"/>
+		<value value="(404)345-9876"/>
+	</telecom>
+	<gender value="female"/>
+	<birthDate value="1963-12-26"/>
+</Patient>
+```
+
+## The PATCH Profile ##
+Remove (max=0) everything except gender.  A conformant document can contain nothing more than gender (and meta).
+
+```.xml
+<differential>
+	<element>
+		<path value="Patient.implicitRules" />
+		<max value="0" />
+	</element>
+	<element>
+		<path value="Patient.language" />
+		<max value="0" />
+	</element>
+	<element>
+		<path value="Patient.text" />
+		<max value="0" />
+	</element>
+	<element>
+		<path value="Patient.contained" />
+		<max value="0" />
+	</element>
+	<element>
+		<path value="Patient.extension" />
+		<max value="0" />
+	</element>
+	<element>
+		<path value="Patient.modifierExtension" />
+		<max value="0" />
+	</element>
+	<element>
+		<path value="Patient.identifier" />
+		<max value="0" />
+	</element>
+	<element>
+		<path value="Patient.active" />
+		<max value="0" />
+	</element>
+	<element>
+		<path value="Patient.name" />
+		<max value="0" />
+	</element>
+	<element>
+		<path value="Patient.telecom" />
+		<max value="0" />
+	</element>
+	<element>
+		<path value="Patient.birthDate" />
+		<max value="0" />
+	</element>
+	<element>
+		<path value="Patient.deceased[x]" />
+		<max value="0" />
+	</element>
+	<element>
+		<path value="Patient.address" />
+		<max value="0" />
+	</element>
+	<element>
+		<path value="Patient.maritalStatus" />
+		<max value="0" />
+	</element>
+	<element>
+		<path value="Patient.multipleBirth[x]" />
+		<max value="0" />
+	</element>
+	<element>
+		<path value="Patient.photo" />
+		<max value="0" />
+	</element>
+	<element>
+		<path value="Patient.contact" />
+		<max value="0" />
+	</element>
+	<element>
+		<path value="Patient.animal" />
+		<max value="0" />
+	</element>
+	<element>
+		<path value="Patient.communication" />
+		<max value="0" />
+	</element>
+	<element>
+		<path value="Patient.careProvider" />
+		<max value="0" />
+	</element>
+	<element>
+		<path value="Patient.managingOrganization" />
+		<max value="0" />
+	</element>
+	<element>
+		<path value="Patient.link" />
+		<max value="0" />
+	</element>
+</differential>
+```
+
+## The PATCH Document ##
+Conformant to the above "patient-gender" profile and PATCHed using the same.
+
+```.xml
+<Patient xmlns="http://hl7.org/fhir">
+    <meta>
+        <profile value="http://hl7.org/fhir/StructureDefinition/Patient" />
+    </meta>
+    <gender value="other"/>
+</Patient>
+```
+
+## The Result ##
+ONLY the change to gender applied.
+
+```.xml
+<Patient xmlns="http://hl7.org/fhir">
+	<meta>
+		<!-- Assume versionId, lastUpdated, etc. -->
+		<profile value="http://hl7.org/fhir/StructureDefinition/Patient"/>
+	</meta>
+	<telecom>
+		<system value="email"/>
+		<value value="testing.annet@example.com"/>
+		<use value="work"/>
+	</telecom>    
+	<telecom>
+		<system value="pager"/>
+		<value value="(404)345-9876"/>
+	</telecom>
+	<gender value="other"/>
+	<birthDate value="1963-12-26"/>
+</Patient>
+```
+
+```
