@@ -18,3 +18,9 @@ Considerations:
 
 1. Complex type sorting
 1. Anonymous Slices
+
+## Type System
+
+1. Snapshot generation
+ * Element lineage (what refines what). [Proposal](https://github.com/chrisgrenz/FHIR-Primer/wiki/Snapshots-Determining-Refines) here.
+ * Merge rules for elements of elementdefinition.  See [Ewout's](https://github.com/ewoutkramer/strucdefdoc/wiki/SD's-expressing-constraints), [Grahame's](http://wiki.hl7.org/index.php?title=FHIR_Typing_System), and [Chris's](http://stackoverflow.com/questions/34183525/in-fhir-structuredefinitions-profiles-how-do-elements-aggregate-into-a-snapsho).
