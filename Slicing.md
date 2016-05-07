@@ -69,3 +69,8 @@ Or, just fix a value there:
 
 # Anonymous Slices
 
+An anonymous slice is simply the declaration of a slicing (with discriminator) but without the declaration of any slices (or an incomplete set of slices).  Anything with slicing.rules <> "closed" may have anonymous slices (as compared to the viewpoint where a instance is just not part of a slice).
+
+Use Cases:
+* Profile governed merging of resources
+* Describing a resource for translation to another format (what is the "primary key" of the repeating element)
