@@ -1,6 +1,6 @@
 Questions for FHIR team:
 
-## Identification of elements (element id change request)
+## Identification of elements [element id change request](http://gforge.hl7.org/gf/project/fhir/tracker/?action=TrackerItemEdit&tracker_item_id=9843&start=0)
 Considerations:
 
 1. [Types importing names](https://github.com/chrisgrenz/FHIR-Primer/wiki/Type-Profiling) (sharing type profiles with slices)
