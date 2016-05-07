@@ -13,3 +13,7 @@
 * Merging Element Definitions
 * [[Refines Rules|Snapshots Determining Refines]] - determining what element a profiled element "refines".
 * Type Profiling
+
+# Proposed Functionality
+* [Profiled FHIR](https://github.com/chrisgrenz/FHIR-Primer/wiki/Profiled-FHIR) - using a profile to promote slices to first-class elements on the wire
+* [PATCH with Profiles](https://github.com/chrisgrenz/FHIR-Primer/wiki/PATCH-with-Profiles) - governing the modification of a resource using a profile
