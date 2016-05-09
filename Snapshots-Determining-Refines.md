@@ -18,9 +18,9 @@ In detail, the order of precedence in determines what "refines" a given element:
 1. [_Type Profile in Parent_](#type-profile-in-parent) - when a parent (complex) element is type profiled
 1. [_New Slice_](#new-slice) - a new named slice
 1. [_Type specific version of [x]_](#type-specific-elementx) - elementCode refines element[x]
-1. _All [x]s refine Element_ - multi-typed elements by rule refine Element
-1. _New Element_ - never before seen (specialization)
-1. _Child of Complex Type_ - non-profiled vanilla complex type children, e.g. Identifier.system
+1. [_All [x]s refine Element_](#elementx-refines-element) - multi-typed elements by rule refine Element
+1. [_New Element_](#new-element) - never before seen (specialization)
+1. [_Child of Complex Type_](#complex-type-children) - non-profiled vanilla complex type children, e.g. Identifier.system
 
 ## Root Element Rule ##
 The root element for the profile cannot be sliced, renamed, type profiled, and always has exactly one type.  The name of this element will either be "Element" (for types) or match the resource name (StructureDefintion.name).  As a result, it may not match any element by path/name in the baseDefintion.
