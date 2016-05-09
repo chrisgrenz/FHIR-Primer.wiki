@@ -1,18 +1,26 @@
 When creating a snapshot, each element in the SD is the merge combination of a lineage of elements with a "refines" relationship with the element in question.
 
-For example, ...
+A few assumptions:
+* Elements are merged with the element they refine in their entirety (not on a per-attribute basis).
+* ... maybe just one assumption ...
 
-The order of precedence in determines what "refines" a given element:
+The general precedence:
 
-* _The Root Element Rule_ - the "root" element of each profile refines the root element of the baseDefinition.
-* _A New Type Profile_ - introducing a new type profile (e.g. extension profile)
-* _Element Id_ - match the profile to its base ancestry by path/name
-* _Type Profile in Parent_ - when a parent (complex) element is type profiled
-* _New Slice_ - a new named slice
-* _Type specific version of [x]_ - elementCode refines element[x]
-* _All [x]s refine Element_ - multi-typed elements by rule refine Element
-* _New Element_ - never before seen (specialization)
-* _Child of Complex Type_ - non-profiled vanilla complex type children, e.g. Identifier.system
+1. Newly applied type profiles apply first.
+1. Match by Id to the baseDefinition lineage.
+1. New specializations refine what they specialize.
+
+In detail, the order of precedence in determines what "refines" a given element:
+
+1. [_The Root Element Rule_](#root-element-rule) - the "root" element of each profile refines the root element of the baseDefinition.
+1. _A New Type Profile_ - introducing a new type profile (e.g. extension profile)
+1. _Element Id_ - match the profile to its base ancestry by path/name
+1. _Type Profile in Parent_ - when a parent (complex) element is type profiled
+1. _New Slice_ - a new named slice
+1. _Type specific version of [x]_ - elementCode refines element[x]
+1. _All [x]s refine Element_ - multi-typed elements by rule refine Element
+1. _New Element_ - never before seen (specialization)
+1. _Child of Complex Type_ - non-profiled vanilla complex type children, e.g. Identifier.system
 
 ## Root Element Rule ##
 The root element for the profile cannot be sliced, renamed, type profiled, and always has exactly one type.  The name of this element will either be "Element" (for types) or match the resource name (StructureDefintion.name).  As a result, it may not match any element by path/name in the baseDefintion.
