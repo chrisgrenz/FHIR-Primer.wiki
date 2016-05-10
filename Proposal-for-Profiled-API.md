@@ -70,4 +70,5 @@ A resource instance may contain more elements than a profile allows. In this cas
 
 This system relies upon the existing assertions that:
 * All elements in a valid instance correspond to a single "most specific" element definition. A slice definition is more specified than its un-sliced base, and the element definition from a profile is more specific than the corresponding element definition from the profile's baseDefinition.
-* 
+
+The details of [PATCH with Profiles](https://github.com/chrisgrenz/FHIR-Primer/wiki/PATCH-with-Profiles).
