@@ -10,16 +10,19 @@ However, if one wants to govern the PATCH process using the FHIR type system, we
 
 ## PATCH with Profile Rules ##
 
+Definitions: "Hard" valid means valid as currently defined. "Soft" valid means that the resource could be successfully redacted to a form that would be "hard" valid.
+
 1. The client MUST specify a profile to be used in the PATCH (the "PATCH profile"). Currently, this may either by via meta.profile (if unambiguous) or via and explicit query parameter.
-1. The PATCHed resource MUST be valid according to the PATCH profile.
+1. The PATCHed resource MUST be "hard" valid according to the PATCH profile.
 1. The contents of the PATCHed resource are then merged with the existing resource as follows:
  1. Elements present (allowed) by the PATCH profile but not provided in the PATCHed resource are interpreted as a DELETE.
  1. Single element elements provided are replaced.  So Patient.gender is replaced directly.
  1. Lists (arrays) of elements without discriminator are replaced in their entirety. This is the "undiscriminated list" rule.
  1. Discriminated lists (with slicing.discriminator) are replaced on a slice-to-slice basis.  So, if Patient.identifier is sliced by identifer.system, a PATCHed identifier will be matched/replaced to an identifier with the same system in the original resource.  IF there are more that one of a particular slice (e.g. 2 identifiers with the same system), the undiscriminated list rule applies.
+1. Profiles in meta.profile are merged from the existing and patched resource (see re-validation below).
 1. Following the merge, the resource is re-validated against:
- * The PATCH profile - must be valid *excepting* max=0 constraint (since the patch will dis-allow elements present in the merged document).
- * All profiles in both meta.profile lists. Profiles no longer valid from the original resource are removed. Profiles invalid from the PATCHed resource (again ignoring max=0) are errors (the resulting resource MUST be valid as the client intends).
+ * The PATCH profile - must be "soft" valid, e.g. the server must be able to return a resource redacted to match the specified profile.
+ * All profiles in the combined meta.profile list. Only "hard" valid profiles remain in the meta.profile list. Profiles not at least "soft" valid from the PATCHed resource are errors (the resulting resource MUST be "hard" valid when returned to the client using the PATCH profile).
 
 # Examples #
 
