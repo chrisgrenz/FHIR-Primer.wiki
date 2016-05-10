@@ -1,21 +1,20 @@
 # Overview
 
-This document outlines a proposal for a profile governed FHIR API to be included in the core FHIR standard. A "profile governed API" is:
+This document outlines a proposal for a profile governed FHIR API to be included in the core FHIR standard.
 
-> An API where the exchanged resources are governed by profile.
+A profile governed API means:
 
-This implies:
 * Clients may specify a profile in all read and write interactions with the API.
 * Read resources are guaranteed to be compliant with the specified profile.
  * Resource instances are filtered to only instances compliant with the profile.
  * Instances are redacted to elements available in the specified profile.
-* Written resource need only provide elements valid within the specified profile.
+* Written resources need only provide elements valid within the specified profile.
  * Provided elements are PATCHed onto the existing resource in a predictable way.
 * APIs using this system may rely on the format of exchanged resources (read and write) regardless of other actors' extensions or specializations of the resource.
 
 ## Use Cases ###
 
-Currently, this system provides benefits in at least 2 aspects of the interface:
+While the uses of this type of API may be very broad, currently this system provides benefits in at least 2 aspects of the interface in particular:
 
 ### Security ###
 Currently, the standard gives freedom to implementers to return resources containing information as needed to comply with information protection requirements of that system.  However, it doesn't provide a reliable way for a client and server to speak about the contents of a particular interaction (the client can't request a particular set of elements, and the server can't (generally) tell a client what will be included in a particular request).
@@ -24,10 +23,14 @@ This proposal:
 * Allows servers to authorize client access to particular profiles and communicate that authorization to clients explicitly.
 * Allows clients to interact with a server within a particular security context, reading and writing instances and elements for which they are authorized.
 
-### Applications ###
+### Apps ###
 Similarly, applications currently have limited ways to control the contents of a servers response or to write to a server a only a portion of a resource.  Current PATCH proposals address some of the latter, but operate as a manipulation of the entire resource representation without benefit of the type and profile system.
 
 This proposal:
 * Allows clients to specify a contract by which it will read and write resources.
- * The contract may remain stable if needed (limiting cardinality, using closed slicings, etc)
- * 
+ * The contract may remain stable if needed (limiting cardinality, using closed slicings, etc) or may allow the contract to expand in a controlled way based on underlying profiles or instance data.
+ * The contract may be very small in size (as little as one element) to provide predictable responsiveness over a set of widely varying instance data.
+* Allows clients to make focused edits to resources in the business context provided by the profile.
+* Guides server implementers as to how:
+ * Resource redaction shall return a predicable response payload.
+ * Resource patching shall result in a predicable post-operation instance.
