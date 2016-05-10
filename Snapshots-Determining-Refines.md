@@ -6,14 +6,14 @@ A few assumptions:
 
 The general precedence:
 
-1. Newly applied type profiles apply first.
-1. Match by Id to the baseDefinition lineage.
-1. New specializations refine what they specialize.
+1. [Newly applied type profiles apply first.](#applied-type)
+1. [Match to the baseDefinition](#match-to-base) lineage.
+1. [New specializations](#new-specializations) refine what they specialize.
 
 In detail, the order of precedence in determines what "refines" a given element:
 
-1. [_The Root Element Rule_](#root-element-rule) - the "root" element of each profile refines the root element of the baseDefinition.
 1. [_A New Type Profile_](#new-type-profile) - introducing a new type profile (e.g. extension profile)
+1. [_The Root Element Rule_](#root-element-rule) - the "root" element of each profile refines the root element of the baseDefinition.
 1. [_Element Id_](#element-id) - match the profile to its base ancestry by path/name
 1. [_Type Profile in Parent_](#type-profile-in-parent) - when a parent (complex) element is type profiled
 1. [_New Slice_](#new-slice) - a new named slice
@@ -22,12 +22,7 @@ In detail, the order of precedence in determines what "refines" a given element:
 1. [_New Element_](#new-element) - never before seen (specialization)
 1. [_Child of Complex Type_](#complex-type-children) - non-profiled vanilla complex type children, e.g. Identifier.system
 
-## Root Element Rule ##
-The root element for the profile cannot be sliced, renamed, type profiled, and always has exactly one type.  The name of this element will either be "Element" (for types) or match the resource name (StructureDefintion.name).  As a result, it may not match any element by path/name in the baseDefintion.
-
-Therefore, the "root element rule" states that the root element of a profile always refines the root element of the base definition.
-
-![Root Element Rule]( https://github.com/chrisgrenz/FHIR-Primer/blob/master/media/Snapshot-BaseElementRule.png )
+# Applied Type #
 
 ## New Type Profile ##
 Any element may have a type profile applied to restrict the element beyond the "vanilla" type definition.  By far the most common use of this feature is to apply an Extension profile to a slice of extension.
@@ -35,6 +30,15 @@ Any element may have a type profile applied to restrict the element beyond the "
 When an element has a type profile applied, the type profile is most directly responsible for governing the element and its children (sub-elements).
 
 ![New Type Profile]( https://github.com/chrisgrenz/FHIR-Primer/blob/master/media/Snapshot-LocalTypeProfile.png )
+
+# Match to Base #
+
+## Root Element Rule ##
+The root element for the profile cannot be sliced, renamed, type profiled, and always has exactly one type.  The name of this element will either be "Element" (for types) or match the resource name (StructureDefintion.name).  As a result, it may not match any element by path/name in the baseDefintion.
+
+Therefore, the "root element rule" states that the root element of a profile always refines the root element of the base definition.
+
+![Root Element Rule]( https://github.com/chrisgrenz/FHIR-Primer/blob/master/media/Snapshot-BaseElementRule.png )
 
 ## Element Id ##
 After implementing element id as defined [here](http://gforge.hl7.org/gf/project/fhir/tracker/?action=TrackerItemEdit&tracker_item_id=9843&start=0), an element refines the element in the base definition lineage with the matching element id.
@@ -49,6 +53,8 @@ If a parent element has a profiled type (e.g. Patient.extension.value[x] where P
 Note, because element id is higher priority, the refines only jumps to the type if the element is newly specified.
 
 ![Type Profile in Parent]( https://github.com/chrisgrenz/FHIR-Primer/blob/master/media/Snapshot-AncestorTypeProfile.png )
+
+# New Specializations #
 
 ## New Slice ##
 A newly created named slice introduces a novel element id when it introduces a new name.  These new slices refine what is sliced, either an un-sliced element or another slice in the case of a re-slice.
