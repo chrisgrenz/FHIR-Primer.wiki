@@ -15,5 +15,6 @@
 * Type Profiling
 
 # Proposed Functionality
+* [Profile Governed API](https://github.com/chrisgrenz/FHIR-Primer/wiki/Profile-Governed-API) - ReST with Profiles
 * [Profiled FHIR](https://github.com/chrisgrenz/FHIR-Primer/wiki/Profiled-FHIR) - using a profile to promote slices to first-class elements on the wire
 * [PATCH with Profiles](https://github.com/chrisgrenz/FHIR-Primer/wiki/PATCH-with-Profiles) - governing the modification of a resource using a profile
