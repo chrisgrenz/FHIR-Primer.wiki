@@ -35,18 +35,39 @@ This proposal:
  * Resource redaction shall return a predicable response payload.
  * Resource patching shall result in a predicable post-operation instance.
 
-# Breaking Changes Required #
+# Standard Changes Required #
 To implement this proposal, a set of breaking changes are required to the existing standard (as of 1.4):
 
-* Specification of the governing profile would need to be added to interactions. We implement this via _profile and a set of modifiers to this parameter. gForge #XXX.
+### Breaking Changes ###
+
 * Profiles currently may only constrain their base. This prevents the redaction of required elements.  We relax this requirement by stating that profiles with the security tag SUBSETTED may set element definition max attributes to less than their base definitions, effectively forcibly eliminating an element from a resource. Resources that use SUBSETTED profiles are also tagged with SUBSETTED. Note that they remain acceptable for use in writes. gForge #XXX.
+
+### New Functionality ###
+
+* Specification of the governing profile would need to be added to interactions. We implement this via _profile and a set of modifiers to this parameter. gForge #XXX.
 * Anonymous slices (sliced elements _with_ a discriminator(s) but _without_ specific slices). gForge #XXX.  Requires:
  * Definition of equivalence and comparison of all types. gForge #XXX.
  * Updating of the slicing description to account for this. gForge #XXX.
+* Predictable redaction of resources to a specified profile. gForge #XXX.
+* Predictable merging (patching) of a resource with a profiled resource fragment. gForge #XXX.
 
+### Clarifications ###
+* The current _elements query parameter requires the addition of SUBSETTED to the resulting resource instance.  This implies that a redacted resource should include this tag. This system contradicts the spirit of that assertion by only including SUBSETTED if a required element is removed. It is our position that alerting a client to the removal of elements of which the client is unaware is unnecessary and, in some cases, conveying that an element _was_ present may be a security concern. gForge #XXX.
 
 # Details #
 For implementers, the details:
 
 ## Redaction ##
-A resource instance may contain more elements than a profile 
+A resource instance may contain more elements than a profile allows. In this case, the server must predictably remove elements from the resource. These rules apply:
+
+1. If the governing profile has SUBSETTED tagged, tag the resulting resource with SUBSETTED.
+1. Elements or element slices with max=0 are removed from the resource.
+1. Elements with max > 0 but not * are included _if_ the instance has <= that number of instances. If the instance has more than max instances:
+ 1. If slicing is defined and ordered, include the first max number of instances.
+ 1. Otherwise, return an error (the server will not silently sample an un-ordered list).
+
+## Merging (Patching) Resources ##
+
+This system relies upon the existing assertions that:
+* All elements in a valid instance correspond to a single "most specific" element definition. A slice definition is more specified than its un-sliced base, and the element definition from a profile is more specific than the corresponding element definition from the profile's baseDefinition.
+* 
