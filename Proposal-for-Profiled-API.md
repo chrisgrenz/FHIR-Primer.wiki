@@ -10,18 +10,22 @@ A profile governed API means:
  * Instances are redacted to elements available in the specified profile.
 * Written resources need only provide elements valid within the specified profile.
  * Provided elements are PATCHed onto the existing resource in a predictable way.
-* APIs using this system may rely on the format of exchanged resources (read and write) regardless of other actors' extensions or specializations of the resource.
+* Clients using this system may assume a stable and more specific contract than today in terms of exchanged elements.
 
 ## Use Cases ###
 
 While the uses of this type of API may be very broad, currently this system provides benefits in at least 2 aspects of the interface in particular:
 
 ### Security ###
-Currently, the standard gives freedom to implementers to return resources containing information as needed to comply with information protection requirements of that system.  However, it doesn't provide a reliable way for a client and server to speak about the contents of a particular interaction (the client can't request a particular set of elements, and the server can't (generally) tell a client what will be included in a particular request).
+Currently, the standard gives freedom to implementers to return resources containing information as needed to comply with information protection requirements of that system. This is reasonable (and required). However, it doesn't provide a reliable way for a client and server to speak about the contents of a particular interaction - the client can't request a particular set of elements, and the server can't (generally) tell a client what will be included in a particular request.
+
+We understand the security need to be (at least) a well defined and reliable way to:
+* Define the characteristics of instances acceptable for CRUD operations (incl. search).
+* Define _in detail_ the payload of an instance acceptable in a given security context.
 
 This proposal:
 * Allows servers to authorize client access to particular profiles and communicate that authorization to clients explicitly.
-* Allows clients to interact with a server within a particular security context, reading and writing instances and elements for which they are authorized.
+* Allows clients to interact with a server within a particular security context, reading and writing instances with elements for which they are authorized.
 
 ### Apps ###
 Similarly, applications currently have limited ways to control the contents of a servers response or to write to a server a only a portion of a resource.  Current PATCH proposals address some of the latter, but operate as a manipulation of the entire resource representation without benefit of the type and profile system.
