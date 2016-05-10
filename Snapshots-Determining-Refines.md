@@ -31,6 +31,53 @@ When an element has a type profile applied, the type profile is most directly re
 
 ![New Type Profile]( https://github.com/chrisgrenz/FHIR-Primer/blob/master/media/Snapshot-LocalTypeProfile.png )
 
+### New Type Example ###
+
+The MRN type differential
+
+```.xml
+<element id="Identifier">
+	<path value="Identifier" />
+	<short value="A medical record number." />
+</element>
+```
+
+Patient Differential
+
+```.xml
+...snip...
+<element id="identifier">
+	<path value="Patient.identifier" />
+	<min value="1" />
+	<type>
+		<code value="Identifier" />
+		<profile value="http://example.com/fhir/SD/patient-mrn-id" />
+	</type>
+</element>
+...snip...
+```
+
+Patient Snapshot
+
+```.xml
+<element id="identifier">
+	<path value="Patient.identifier" />
+	<short value="A medical record number." />
+	<min value="1" />
+	<max value="*" />
+	<base>
+		<path value="Patient.identifier" />
+		<min value="0" />
+		<max value="*" />
+	</base>
+	<type>
+		<code value="Identifier" />
+		<profile value="http://example.com/fhir/SD/patient-mrn-id" />
+	</type>
+...snip mappings...
+</element>
+```
+
 # Match to Base #
 
 ## Root Element Rule ##
