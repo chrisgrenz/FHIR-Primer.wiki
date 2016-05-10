@@ -34,3 +34,19 @@ This proposal:
 * Guides server implementers as to how:
  * Resource redaction shall return a predicable response payload.
  * Resource patching shall result in a predicable post-operation instance.
+
+# Breaking Changes Required #
+To implement this proposal, a set of breaking changes are required to the existing standard (as of 1.4):
+
+* Specification of the governing profile would need to be added to interactions. We implement this via _profile and a set of modifiers to this parameter. gForge #XXX.
+* Profiles currently may only constrain their base. This prevents the redaction of required elements.  We relax this requirement by stating that profiles with the security tag SUBSETTED may set element definition max attributes to less than their base definitions, effectively forcibly eliminating an element from a resource. Resources that use SUBSETTED profiles are also tagged with SUBSETTED. Note that they remain acceptable for use in writes. gForge #XXX.
+* Anonymous slices (sliced elements _with_ a discriminator(s) but _without_ specific slices). gForge #XXX.  Requires:
+ * Definition of equivalence and comparison of all types. gForge #XXX.
+ * Updating of the slicing description to account for this. gForge #XXX.
+
+
+# Details #
+For implementers, the details:
+
+## Redaction ##
+A resource instance may contain more elements than a profile 
