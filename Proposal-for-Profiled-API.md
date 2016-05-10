@@ -44,7 +44,7 @@ To implement this proposal, a set of breaking changes are required to the existi
 
 ### New Functionality ###
 
-* Specification of the governing profile would need to be added to interactions. We implement this via _profile and a set of modifiers to this parameter. gForge #XXX.
+* Specification of the governing profile would need to be added to interactions. We implement this via \_profile and a set of modifiers to this parameter. gForge #XXX.
 * Anonymous slices (sliced elements _with_ a discriminator(s) but _without_ specific slices). gForge #XXX.  Requires:
  * Definition of equivalence and comparison of all types. gForge #XXX.
  * Updating of the slicing description to account for this. gForge #XXX.
@@ -52,7 +52,7 @@ To implement this proposal, a set of breaking changes are required to the existi
 * Predictable merging (patching) of a resource with a profiled resource fragment. gForge #XXX.
 
 ### Clarifications ###
-* The current _elements query parameter requires the addition of SUBSETTED to the resulting resource instance.  This implies that a redacted resource should include this tag. This system contradicts the spirit of that assertion by only including SUBSETTED if a required element is removed. It is our position that alerting a client to the removal of elements of which the client is unaware is unnecessary and, in some cases, conveying that an element _was_ present may be a security concern. gForge #XXX.
+* The current \_elements query parameter requires the addition of SUBSETTED to the resulting resource instance.  This implies that a redacted resource should include this tag. This system contradicts the spirit of that assertion by only including SUBSETTED if a required element is removed. It is our position that alerting a client to the removal of elements of which the client is unaware is unnecessary and, in some cases, conveying that an element _was_ present may be a security concern. gForge #XXX.
 
 # Details #
 For implementers, the details:
