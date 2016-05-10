@@ -41,10 +41,10 @@ To implement this proposal, a set of breaking changes are required to the existi
 ### Breaking Changes ###
 
 * Profiles currently may only constrain their base. This prevents the redaction of required elements.  We relax this requirement by stating that profiles with the security tag SUBSETTED may set element definition max attributes to less than their base definitions, effectively forcibly eliminating an element from a resource. Resources that use SUBSETTED profiles are also tagged with SUBSETTED. Note that they remain acceptable for use in writes. gForge #XXX.
+* Specification of the governing profile would need to be added to interactions (all operations). We implement this via \_profile and a set of modifiers to this parameter. This is breaking because it changes what is returned with a \_profile search (it wouldn't _have_ to, but the result may be confusing). gForge #XXX.
 
 ### New Functionality ###
 
-* Specification of the governing profile would need to be added to interactions. We implement this via \_profile and a set of modifiers to this parameter. gForge #XXX.
 * Anonymous slices (sliced elements _with_ a discriminator(s) but _without_ specific slices). gForge #XXX.  Requires:
  * Definition of equivalence and comparison of all types. gForge #XXX.
  * Updating of the slicing description to account for this. gForge #XXX.
@@ -72,3 +72,14 @@ This system relies upon the existing assertions that:
 * All elements in a valid instance correspond to a single "most specific" element definition. A slice definition is more specified than its un-sliced base, and the element definition from a profile is more specific than the corresponding element definition from the profile's baseDefinition.
 
 The details of [PATCH with Profiles](https://github.com/chrisgrenz/FHIR-Primer/wiki/PATCH-with-Profiles).
+
+## Search by Profile ##
+While not strictly required, a strength of this approach is a server's capability to return only resource conformant to the governing profile. In the security use case, this is required.  While the current validation machinery can perform this on an instance-by-instance basis, large scale validation of instance conformance to a new profile is daunting.  We've approached this by:
+
+* Optimization based on pre-validated instances. We assume that *all* resources in our system are conformant to the HL7 definition, therefore we don't have to re-validate HL7 constraints. In a closed system, the acceptable profiles may be even tighter (an enterprise standard Patient may be common).
+* Parsing of profiles for "validation points" - constraints (min, max, maxLength, binding, constraint, etc.) that control whether an instance is conformant. Again, only validation points beyond the assumed minimum profile need be considered.
+* Conversion of validation points to search parameters where possible (fixed, binding, minValue[x], maxValue[x]).
+* Instance validation of the post-search candidates (limited to a server defined maximum).  Note that this validation can be optimized to only the remaining validation points - anything already guaranteed by a pre-validate profile or the search parameters need not be re-validated.
+* Caching of validation - keeping track of version specific validations of resources allows for more aggressive evaluation of pre-validated instances.
+
+For the majority of our use cases where most restrictions are convertible to search parameters, these strategies allow us to evaluate profiles at a pace very close to our base search speeds.  For complex profiles, performance degrades as complexity increases, and we limit the complexity of xpath/fluentpath constraints in searchable profiles (not _all_ profiles are searchable).
