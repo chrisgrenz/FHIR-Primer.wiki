@@ -56,7 +56,6 @@ Merging is governed by these principles:
 
 1. Data provided by the client replaces equivalent data in the existing resource.  Equivalence is:
  1. Element id (path+name) match for non-repeating elements or non-repeating slices.
- 1. For discriminated lists (sliced repeating elements with a discriminator), equivalent values for all discriminators.
- 1. For non-discriminated lists, the entire list as a whole.
+ 1. For non-discriminated lists, the entire list as a whole.  This applies to repeating elements without a discriminator as well as instances not part of a named slice.
 1. Data known to the client (included in the profile) but not provided by the client is regarded as being removed by the client.
 1. Data not known to the client (not allowed in the profile) is a no-op and remains as is from the existing resource.
