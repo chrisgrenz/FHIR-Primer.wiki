@@ -14,7 +14,7 @@ Use cases and details are [here](https://github.com/chrisgrenz/FHIR-Primer/wiki/
 
 Current #8806
 
-This proposal is part of the [Profile Governed FHIR API]() tracker.
+This proposal is part of the [Profile Governed FHIR API](http://gforge.hl7.org/gf/project/fhir/tracker/?action=TrackerItemEdit&tracker_item_id=10000) tracker.
 
 Currently, profile SHALL be more restrictive than their base profiles. This proposal relaxes that constraint by allowing the max property of an element definition to be smaller than its base when the SUBSETTED tag is added to the profile.  This change allows implementers/specifiers to describe profiles for interchange that meet security and/or application needs, especially in the context of focused writes (PATCHes) to a resource.
 
@@ -22,15 +22,20 @@ Full justification is [here](https://github.com/chrisgrenz/FHIR-Primer/wiki/Prof
 
 # \_Profile For Governed API #
 
-This proposal is part of the [Profile Governed FHIR API]() tracker.
+This proposal is part of the [Profile Governed FHIR API](http://gforge.hl7.org/gf/project/fhir/tracker/?action=TrackerItemEdit&tracker_item_id=10000) tracker.
 
 This change request affects the \_profile search parameter.  
 TODO
 
 # Predictable Redaction #
-This proposal is part of the [Profile Governed FHIR API]() tracker. See that item for the larger context.
+This proposal is part of the [Profile Governed FHIR API](http://gforge.hl7.org/gf/project/fhir/tracker/?action=TrackerItemEdit&tracker_item_id=10000) tracker. See that item for the larger context or the full proposal [here](https://github.com/chrisgrenz/FHIR-Primer/wiki/Profile-Governed-API).
 
 This proposal define a set of rules for a server to follow when redacting a resource to be compliant with a given profile. Standardization ensures that clients can reliably interpret a server's response.
+
+Known Use Cases:
+
+1. Bandwidth constrained clients may make very specific format/content requests of servers. If PATCH by Profile is implemented, this allows a client to read and write a minimized (focused) subset of resource elements.
+1. Information protection redaction can be negotiated between client and server in a predictable way. The server won't silently remove elements. It will inform the client they are only authorized to the elements in the given profile.
 
 Proposed rules are:
 
