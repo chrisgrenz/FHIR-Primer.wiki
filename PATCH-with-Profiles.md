@@ -26,7 +26,14 @@ Definitions: "Hard" valid means valid as currently defined. "Soft" valid means t
 
 # Examples #
 
-## The Original Resource ##
+* [Non-repeating Elements](#non-repeating-elements) (e.g. Patient.gender)
+* [Discriminated Lists](#discriminated-lists) - repeating elements with slicing.discriminator defined
+* [Non-Discriminated Lists](#non-discriminated-lists) - repeating elements without a discriminator
+* [Removing an Element](#removing-an-element) - client directed deletion of an element
+
+## Non Repeating Elements ##
+
+### The Original Resource ###
 A valid Patient resource that also conforms to other profile(s).
 
 ```.xml
@@ -50,7 +57,7 @@ A valid Patient resource that also conforms to other profile(s).
 </Patient>
 ```
 
-## The PATCH Profile ##
+### The PATCH Profile ###
 Remove (max=0) everything except gender.  A conformant document can contain nothing more than gender (and meta).
 
 ```.xml
@@ -146,7 +153,7 @@ Remove (max=0) everything except gender.  A conformant document can contain noth
 </differential>
 ```
 
-## The PATCH Document ##
+### The PATCH Document ###
 Conformant to the above "patient-gender" profile and PATCHed using the same.
 
 ```.xml
@@ -158,7 +165,7 @@ Conformant to the above "patient-gender" profile and PATCHed using the same.
 </Patient>
 ```
 
-## The Result ##
+### The Result ###
 ONLY the change to gender applied.
 
 ```.xml
@@ -181,4 +188,217 @@ ONLY the change to gender applied.
 </Patient>
 ```
 
+## Discriminated Lists ##
+
+Repeating elements that have a slicing.discriminator defined are compared only where the discriminated values are equivalent:
+
+### The Original Resource ###
+A valid Patient resource that also conforms to other profile(s).
+
+```.xml
+<Patient xmlns="http://hl7.org/fhir">
+	<meta>
+		<!-- Assume versionId, lastUpdated, etc. -->
+		<profile value="http://hl7.org/fhir/StructureDefinition/Patient"/>
+		<profile value="http://example.com/fhir/SD/my-patient-profile"/>
+	</meta>
+	<telecom>
+		<system value="email"/>
+		<value value="testing.annet@example.com"/>
+		<use value="work"/>
+	</telecom>    
+	<telecom>
+		<system value="pager"/>
+		<value value="(404)345-9876"/>
+	</telecom>
+	<gender value="female"/>
+	<birthDate value="1963-12-26"/>
+</Patient>
+```
+
+### The PATCH Profile ###
+Set everything max=0 except telecom, set up slicing on telecom by system and use:
+
+```.xml
+<differential>
+	<element>
+		<path value="Patient.implicitRules" />
+		<max value="0" />
+	</element>
+...etc. setting everything else to max=0 ...
+
+	<!-- Set up the discriminator on telecom with system and use -->
+	<element>
+		<path value="Patient.telecom" />
+		<slicing>
+			<discriminator value="system" />
+			<discriminator value="use" />
+			<rules value="open" />
+		</slicing>
+	</element>
+</differential>
+```
+
+### The PATCH Document ###
+Conformant to the above PATCH profile and PATCHed using the same.
+
+```.xml
+<Patient xmlns="http://hl7.org/fhir">
+    <meta>
+        <profile value="http://hl7.org/fhir/StructureDefinition/Patient" />
+    </meta>
+    <telecom>
+	<system value="email"/>
+	<value value="my.new@email.com"/>
+	<use value="work"/>
+    </telecom>    
+</Patient>
+```
+
+### The Result ###
+ONLY the change to work email applied:
+```.xml
+<Patient xmlns="http://hl7.org/fhir">
+	<meta>
+		<!-- Assume versionId, lastUpdated, etc. -->
+		<profile value="http://hl7.org/fhir/StructureDefinition/Patient"/>
+		<profile value="http://example.com/fhir/SD/my-patient-profile"/>
+	</meta>
+	<telecom>
+		<system value="email"/>
+		<value value="my.new@email.com"/>
+		<use value="work"/>
+	</telecom>
+	<!-- NOTE that pager remain untouched as it's discriminator combination was not matched -->    
+	<telecom>
+		<system value="pager"/>
+		<value value="(404)345-9876"/>
+	</telecom>
+	<gender value="female"/>
+	<birthDate value="1963-12-26"/>
+</Patient>
+```
+
+## Non-Discriminated Lists ##
+
+Using the setup the Discriminated Lists section but changing the PATCH profile to:
+
+### The PATCH Profile ###
+Set everything max=0 except telecom, with NO slicing on telecom:
+
+```.xml
+<differential>
+	<element>
+		<path value="Patient.implicitRules" />
+		<max value="0" />
+	</element>
+...etc. setting everything else to max=0 ...
+
+	<!-- No change to telecom -->
+	<element>
+		<path value="Patient.telecom" />
+	</element>
+</differential>
+```
+
+### The PATCH Document ###
+Conformant to the above PATCH profile and PATCHed using the same.
+
+```.xml
+<Patient xmlns="http://hl7.org/fhir">
+    <meta>
+        <profile value="http://hl7.org/fhir/StructureDefinition/Patient" />
+    </meta>
+    <telecom>
+	<system value="email"/>
+	<value value="my.new@email.com"/>
+	<use value="work"/>
+    </telecom>    
+</Patient>
+```
+
+### The Result ###
+All telecoms are replaced with the list provided (a single item).
+
+```.xml
+<Patient xmlns="http://hl7.org/fhir">
+	<meta>
+		<!-- Assume versionId, lastUpdated, etc. -->
+		<profile value="http://hl7.org/fhir/StructureDefinition/Patient"/>
+		<profile value="http://example.com/fhir/SD/my-patient-profile"/>
+	</meta>
+	<telecom>
+		<system value="email"/>
+		<value value="my.new@email.com"/>
+		<use value="work"/>
+	</telecom>
+	<!-- NOTE that pager is now removed since the ENTIRE telecom list was being replaced (no discrimination). -->    
+	<gender value="female"/>
+	<birthDate value="1963-12-26"/>
+</Patient>
+```
+
+## Removing an Element ##
+Using the setup from non-discriminated list (telecom only profile, no slicing):
+
+### The PATCH Document ###
+Conformant to the above PATCH profile (no discriminator) and PATCHed using the same.
+
+```.xml
+<Patient xmlns="http://hl7.org/fhir">
+    <meta>
+        <profile value="http://hl7.org/fhir/StructureDefinition/Patient" />
+    </meta>
+</Patient>
+```
+
+### The Result ###
+Telecom entirely removed since the client was aware and didn't provide.
+
+```.xml
+<Patient xmlns="http://hl7.org/fhir">
+	<meta>
+		<!-- Assume versionId, lastUpdated, etc. -->
+		<profile value="http://hl7.org/fhir/StructureDefinition/Patient"/>
+		<profile value="http://example.com/fhir/SD/my-patient-profile"/>
+	</meta>
+	<!-- ALL telecoms are removed since the client knew about telecom (it was in the profile) and didn't provide. -->
+	<gender value="female"/>
+	<birthDate value="1963-12-26"/>
+</Patient>
+```
+
+### The PATCH Document ###
+Same scenario WITH discriminated telecom.
+
+```.xml
+<Patient xmlns="http://hl7.org/fhir">
+    <meta>
+        <profile value="http://hl7.org/fhir/StructureDefinition/Patient" />
+    </meta>
+</Patient>
+```
+
+### The Result ###
+No-op since the client's payload doesn't match the discriminator values for the existing resources.
+
+```.xml
+<Patient xmlns="http://hl7.org/fhir">
+	<meta>
+		<!-- Assume versionId, lastUpdated, etc. -->
+		<profile value="http://hl7.org/fhir/StructureDefinition/Patient"/>
+		<profile value="http://example.com/fhir/SD/my-patient-profile"/>
+	</meta>
+	<telecom>
+		<system value="email"/>
+		<value value="testing.annet@example.com"/>
+		<use value="work"/>
+	</telecom>    
+	<telecom>
+		<system value="pager"/>
+		<value value="(404)345-9876"/>
+	</telecom>
+	<gender value="female"/>
+	<birthDate value="1963-12-26"/>
+</Patient>
 ```
