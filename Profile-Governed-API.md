@@ -20,7 +20,7 @@ While the uses of this type of API may be very broad, currently this system prov
 Currently, the standard gives freedom to implementers to return resources containing information as needed to comply with information protection requirements of that system. This is reasonable (and required). However, it doesn't provide a reliable way for a client and server to speak about the contents of a particular interaction - the client can't request a particular set of elements, and the server can't (generally) tell a client what will be included in a particular request.
 
 We understand the security need to be (at least) a well defined and reliable way to:
-* Define the characteristics of instances acceptable for CRUD operations (incl. search).
+* Define the characteristics of instances acceptable for CRUD operations.
 * Define _in detail_ the payload of an instance acceptable in a given security context.
 
 This proposal:
