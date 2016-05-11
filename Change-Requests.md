@@ -25,3 +25,17 @@ Full justification is [here](https://github.com/chrisgrenz/FHIR-Primer/wiki/Prof
 This proposal is part of the [Profile Governed FHIR API]() tracker.
 
 This change request affects the \_profile search parameter.  
+TODO
+
+# Predictable Redaction #
+This proposal is part of the [Profile Governed FHIR API]() tracker. See that item for the larger context.
+
+This proposal define a set of rules for a server to follow when redacting a resource to be compliant with a given profile. Standardization ensures that clients can reliably interpret a server's response.
+
+Proposed rules are:
+
+1. If the governing profile has SUBSETTED tagged, tag the resulting resource with SUBSETTED.
+1. Elements or element slices with max=0 are removed from the resource.
+1. Elements with max > 0 but not * are included if the instance has <= that number of instances. If the instance has more than max instances:
+ 1. If slicing is defined and ordered, include the first max number of instances.
+ 1. Otherwise, return an error (the server will not silently sample an un-ordered list).
