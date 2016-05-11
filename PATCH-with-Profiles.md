@@ -17,8 +17,7 @@ Definitions: "Hard" valid means valid as currently defined. "Soft" valid means t
 1. The contents of the PATCHed resource are then merged with the existing resource as follows:
  1. Elements present (allowed) by the PATCH profile but not provided in the PATCHed resource are interpreted as a DELETE.
  1. Single element elements provided are replaced.  So Patient.gender is replaced directly.
- 1. Lists (arrays) of elements without discriminator are replaced in their entirety. This is the "undiscriminated list" rule.
- 1. Discriminated lists (with slicing.discriminator) are replaced on a slice-to-slice basis.  So, if Patient.identifier is sliced by identifer.system, a PATCHed identifier will be matched/replaced to an identifier with the same system in the original resource.  IF there are more that one of a particular slice (e.g. 2 identifiers with the same system), the undiscriminated list rule applies.
+ 1. Lists (arrays) of elements are replaced in their entirety.  This applies to both repeating elements without a slicing discriminator and to sliced element instances not part of a named slice.
 1. Profiles in meta.profile are merged from the existing and patched resource (see re-validation below).
 1. Following the merge, the resource is re-validated against:
  * The PATCH profile - must be "soft" valid, e.g. the server must be able to return a resource redacted to match the specified profile.
@@ -27,13 +26,13 @@ Definitions: "Hard" valid means valid as currently defined. "Soft" valid means t
 # Examples #
 
 * [Non-repeating Elements](#non-repeating-elements) (e.g. Patient.gender)
-* [Discriminated Lists](#discriminated-lists) - repeating elements with slicing.discriminator defined
-* [Non-Discriminated Lists](#non-discriminated-lists) - repeating elements without a discriminator
+* [Non-Discriminated Lists](#non-discriminated-lists) - repeating elements with slicing.discriminator defined
 * [Removing an Element](#removing-an-element) - client directed deletion of an element
 
-## Non Repeating Elements ##
+## The Original Resource ##
 
-### The Original Resource ###
+The is the existing resource for all examples.
+
 A valid Patient resource that also conforms to other profile(s).
 
 ```.xml
@@ -56,6 +55,9 @@ A valid Patient resource that also conforms to other profile(s).
 	<birthDate value="1963-12-26"/>
 </Patient>
 ```
+
+## Non Repeating Elements ##
+See [the original resource](#the-original-resource) for the pre-PATCH state.
 
 ### The PATCH Profile ###
 Remove (max=0) everything except gender.  A conformant document can contain nothing more than gender (and meta).
@@ -188,100 +190,10 @@ ONLY the change to gender applied.
 </Patient>
 ```
 
-## Discriminated Lists ##
-
-Repeating elements that have a slicing.discriminator defined are compared only where the discriminated values are equivalent:
-
-### The Original Resource ###
-A valid Patient resource that also conforms to other profile(s).
-
-```.xml
-<Patient xmlns="http://hl7.org/fhir">
-	<meta>
-		<!-- Assume versionId, lastUpdated, etc. -->
-		<profile value="http://hl7.org/fhir/StructureDefinition/Patient"/>
-		<profile value="http://example.com/fhir/SD/my-patient-profile"/>
-	</meta>
-	<telecom>
-		<system value="email"/>
-		<value value="testing.annet@example.com"/>
-		<use value="work"/>
-	</telecom>    
-	<telecom>
-		<system value="pager"/>
-		<value value="(404)345-9876"/>
-	</telecom>
-	<gender value="female"/>
-	<birthDate value="1963-12-26"/>
-</Patient>
-```
-
-### The PATCH Profile ###
-Set everything max=0 except telecom, set up slicing on telecom by system and use:
-
-```.xml
-<differential>
-	<element>
-		<path value="Patient.implicitRules" />
-		<max value="0" />
-	</element>
-...etc. setting everything else to max=0 ...
-
-	<!-- Set up the discriminator on telecom with system and use -->
-	<element>
-		<path value="Patient.telecom" />
-		<slicing>
-			<discriminator value="system" />
-			<discriminator value="use" />
-			<rules value="open" />
-		</slicing>
-	</element>
-</differential>
-```
-
-### The PATCH Document ###
-Conformant to the above PATCH profile and PATCHed using the same.
-
-```.xml
-<Patient xmlns="http://hl7.org/fhir">
-    <meta>
-        <profile value="http://hl7.org/fhir/StructureDefinition/Patient" />
-    </meta>
-    <telecom>
-	<system value="email"/>
-	<value value="my.new@email.com"/>
-	<use value="work"/>
-    </telecom>    
-</Patient>
-```
-
-### The Result ###
-ONLY the change to work email applied:
-```.xml
-<Patient xmlns="http://hl7.org/fhir">
-	<meta>
-		<!-- Assume versionId, lastUpdated, etc. -->
-		<profile value="http://hl7.org/fhir/StructureDefinition/Patient"/>
-		<profile value="http://example.com/fhir/SD/my-patient-profile"/>
-	</meta>
-	<telecom>
-		<system value="email"/>
-		<value value="my.new@email.com"/>
-		<use value="work"/>
-	</telecom>
-	<!-- NOTE that pager remain untouched as it's discriminator combination was not matched -->    
-	<telecom>
-		<system value="pager"/>
-		<value value="(404)345-9876"/>
-	</telecom>
-	<gender value="female"/>
-	<birthDate value="1963-12-26"/>
-</Patient>
-```
-
 ## Non-Discriminated Lists ##
+See [the original resource](#the-original-resource) for the pre-PATCH state.
 
-Using the setup the Discriminated Lists section but changing the PATCH profile to:
+Includes repeating elements without a discriminator and all non-named slices of a discriminated element.
 
 ### The PATCH Profile ###
 Set everything max=0 except telecom, with NO slicing on telecom:
@@ -339,7 +251,7 @@ All telecoms are replaced with the list provided (a single item).
 ```
 
 ## Removing an Element ##
-Using the setup from non-discriminated list (telecom only profile, no slicing):
+See [the original resource](#the-original-resource) for the pre-PATCH state.
 
 ### The PATCH Document ###
 Conformant to the above PATCH profile (no discriminator) and PATCHed using the same.
@@ -353,7 +265,7 @@ Conformant to the above PATCH profile (no discriminator) and PATCHed using the s
 ```
 
 ### The Result ###
-Telecom entirely removed since the client was aware and didn't provide.
+Telecom entirely removed since the client was aware of the element (it was included in the profile) and didn't provide.
 
 ```.xml
 <Patient xmlns="http://hl7.org/fhir">
