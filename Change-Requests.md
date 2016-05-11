@@ -48,6 +48,7 @@ Predictable merging of a resource is required when a client writes a resource wh
 A complete description of the proposal is at <https://github.com/chrisgrenz/FHIR-Primer/wiki/PATCH-with-Profiles>.
 
 Merging is governed by these principles:
+
 1. Data provided by the client replaces equivalent data in the existing resource.  Equivalence is:
  1. Element id (path+name) match for non-repeating elements or non-repeating slices.
  1. For discriminated lists (sliced repeating elements with a discriminator), equivalent values for all discriminators.
