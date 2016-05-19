@@ -16,11 +16,11 @@ In detail, the order of precedence in determines what "refines" a given element:
 1. [_The Root Element Rule_](#root-element-rule) - the "root" element of each profile refines the root element of the baseDefinition.
 1. [_Element Id_](#element-id) - match the profile to its base ancestry by path/name
 1. [_Type Profile in Parent_](#type-profile-in-parent) - when a parent (complex) element is type profiled
+1. [_Child of Complex Type_](#complex-type-children) - non-profiled vanilla complex type children, e.g. Identifier.system
 1. [_New Slice_](#new-slice) - a new named slice
 1. [_Type specific version of [x]_](#type-specific-elementx) - elementCode refines element[x]
 1. [_All [x]s refine Element_](#elementx-refines-element) - multi-typed elements by rule refine Element
 1. [_New Element_](#new-element) - never before seen (specialization)
-1. [_Child of Complex Type_](#complex-type-children) - non-profiled vanilla complex type children, e.g. Identifier.system
 
 # Applied Type #
 
@@ -101,6 +101,11 @@ Note, because element id is higher priority, the refines only jumps to the type 
 
 ![Type Profile in Parent]( https://github.com/chrisgrenz/FHIR-Primer/blob/master/media/Snapshot-AncestorTypeProfile.png )
 
+## Complex Type Children ##
+Since elements are defined using complex types, the children of those types don't appear in the resource structure definitions.  When they appear in profiles, they refine elements from the type definition.
+
+![Type Specific ElementX]( https://github.com/chrisgrenz/FHIR-Primer/blob/master/media/Snapshot-ComplexTypeChild.png )
+
 # New Specializations #
 
 ## New Slice ##
@@ -122,8 +127,3 @@ Since multi-type elements cannot refine a single type profile, they should refin
 New elements (specializations) as defined by HL7 in the resource definitions refine their types.
 
 ![Type Specific ElementX]( https://github.com/chrisgrenz/FHIR-Primer/blob/master/media/Snapshot-NewElement.png )
-
-## Complex Type Children ##
-Since elements are defined using complex types, the children of those types don't appear in the resource structure definitions.  When they appear in profiles, they refine elements from the type definition.
-
-![Type Specific ElementX]( https://github.com/chrisgrenz/FHIR-Primer/blob/master/media/Snapshot-ComplexTypeChild.png )
