@@ -1,8 +1,8 @@
 When creating a snapshot, each element in the SD is the merge combination of a lineage of elements with a "refines" relationship with the element in question.
 
-A few assumptions:
-* Elements are merged with the element they refine in their entirety (not on a per-attribute basis).
-* ... maybe just one assumption ...
+The refines element will be used to determine from where to source/accumulate elementdefinition attributes not provided in the differential.
+
+In the case of a type profile being applied, these rules will run the refines lineage into that type profile (think extensions).  In this case, when determining the value of a non-aggregate element (label, definition, comment, etc.), the refines lineage will be followed for a new slice.  Otherwise, the "base" lineage will be followed (same rules as refines *except* the type profiling rules).
 
 The general precedence:
 
