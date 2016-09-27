@@ -51,7 +51,7 @@ To implement this proposal, a set of breaking changes are required to the existi
 
 ### New Functionality ###
 
-* Predictable redaction of resources to a specified profile. gForge #XXX.
+* Predictable redaction of resources to a specified profile. [gForge #10001]([http://gforge.hl7.org/gf/project/fhir/tracker/?action=TrackerItemEdit&tracker_item_id=10001).
 * Predictable merging (patching) of a resource with a profiled resource fragment. gForge #XXX.
 
 ### Clarifications ###
