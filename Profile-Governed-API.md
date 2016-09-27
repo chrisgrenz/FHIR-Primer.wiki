@@ -46,7 +46,7 @@ To implement this proposal, a set of breaking changes are required to the existi
 
 ### Breaking Changes ###
 
-* Profiles currently may only constrain their base. This prevents the redaction of required elements.  We relax this requirement by stating that profiles with the security tag SUBSETTED may set element definition max attributes to less than their base definitions, effectively forcibly eliminating an element from a resource. Resources that use SUBSETTED profiles are also tagged with SUBSETTED. Note that they remain acceptable for use in writes. gForge #8806.
+* Profiles currently may only constrain their base. This prevents the redaction of required elements.  We relax this requirement by stating that profiles with the security tag SUBSETTED may set element definition max attributes to less than their base definitions, effectively forcibly eliminating an element from a resource. Resources that use SUBSETTED profiles are also tagged with SUBSETTED. Note that they remain acceptable for use in writes. [gForge #8806](http://gforge.hl7.org/gf/project/fhir/tracker/?action=TrackerItemEdit&tracker_item_id=8806).
 * Specification of the governing profile would need to be added to interactions (all operations). We implement this via \_profile and a set of modifiers to this parameter. This is breaking because it changes what is returned with a \_profile search (it wouldn't _have_ to, but the result may be confusing). gForge #XXX.
 
 ### New Functionality ###
