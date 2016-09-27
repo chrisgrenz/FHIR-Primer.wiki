@@ -1,3 +1,5 @@
+This proposal is referenced by [gForge # 10002]([http://gforge.hl7.org/gf/project/fhir/tracker/?action=TrackerItemEdit&tracker_item_id=10002).
+
 Profiled FHIR has been hinted at since early in the FHIR publication process.  We propose the following:
 
 1. Implement distinct MIME types for profiled FHIR to differentiate this representation from unprofiled FHIR documents:
