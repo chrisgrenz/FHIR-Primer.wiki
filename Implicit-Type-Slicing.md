@@ -80,7 +80,7 @@ clearly pointing out that the type name from the path is not considered when par
 I propose the following clarifications:
 
 1. A type choice element must remain in the profile snapshot as-is and will be interpreted as applying to all instances of the element regardless of type.
-1. Limits to the acceptable list of types must be applied to the original "[x]" element as this is where the list of acceptable types is defined.  The inclusion of a type specific path (such as "Patient.deceasedBoolean" shall not be interpreted as constraining allowed types).
+1. Limits to the acceptable list of types must be applied to the original "[x]" element as this is where the list of acceptable types is defined.  The inclusion of a type specific path (such as "Patient.deceasedBoolean") shall not be interpreted as constraining allowed types.
 1. Type choice elements are treated as being implicitly sliced by type with the slice names that are displayed in the standard documentation (e.g. deceasedBoolean is the boolean slice of deceased[x]).
 1. Constraints applied to a named type slice apply only to instances of that type.  For instance, an element in a profile with name "deceasedBoolean" constrains only boolean instances of the deceased[x] element.
 1. Paths to the type slices may directly use the type slice name.   In other words, these elements are to be treated as identical and may not both appear in a single profile:
