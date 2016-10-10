@@ -1,0 +1,112 @@
+In FHIR elements may be defined using a type choice; the element is named with a "[x]" suffix and the possible type expansions of the element are listed.  This can be seen in the [Patient resource's](http://hl7.org/fhir/patient.html#resource) deceased[x] element.
+
+In the profile for Patient, this element definition is included:
+
+```.xml
+<element>
+	<path value="Patient.deceased[x]"/>
+	<short value="Indicates if the individual is deceased or not"/>
+...snip...
+	<min value="0"/>
+	<max value="1"/>
+	<type>
+		<code value="boolean"/>
+	</type>
+	<type>
+		<code value="dateTime"/>
+	</type>
+...snip...
+</element>
+```
+
+In subsequent constraint profiles, a profiler may choose to constrain this element either as a type choice (changing cardinality for instance) or may choose to focus on one or the other type.  How this happens is where the clarity is compromised.
+
+Today, adding this element to a differential is legal:
+
+```.xml
+<element>
+	<path value="Patient.deceasedBoolean"/>
+	<min value="1"/>
+</element>```
+
+Based on discussions with the core team, some expect this to remove deceased[x] from the snapshot in place of deceasedBoolean and/or limit the type list to only boolean.  However, the reference implementation produces this snapshot element:
+
+```.xml
+<element id="Patient.deceased[x]">
+	<path value="Patient.deceased[x]"/>
+	<short value="Indicates if the individual is deceased or not"/>
+...snip...
+	<min value="1"/>
+	<max value="1"/>
+	<base>
+		<path value="Patient.deceased[x]"/>
+		<min value="0"/>
+		<max value="1"/>
+	</base>
+	<type>
+		<code value="boolean"/>
+	</type>
+	<type>
+		<code value="dateTime"/>
+	</type>
+...snip...
+</element>
+```
+
+This implies that using `deceasedBoolean` as the path has no effect on the type constraint.  In fact, this is allowed:
+
+```.xml
+<element id="Patient.deceasedBoolean">
+	<path value="Patient.deceasedBoolean" />
+	<min value="1" />
+	<type>
+		<code value="dateTime"/>
+	</type>
+</element>
+```
+
+and produces:
+
+```.xml
+<element id="Patient.deceased[x]">
+	<path value="Patient.deceasedDateTime"/>
+...snip
+	<min value="1"/>
+	<max value="1"/>
+	<base>
+		<path value="Patient.deceased[x]"/>
+		<min value="0"/>
+		<max value="1"/>
+	</base>
+	<type>
+		<code value="dateTime"/>
+	</type>
+</element>
+```
+
+clearly pointing out that the type name from the path is not considered when parsing the profile.
+
+I propose the following clarifications:
+
+1. A type choice element must remain in the profile snapshot as-is and will be interpreted as applying to all instances of the element regardless of type.
+1. Limits to the acceptable list of types must be applied to the [x] element as this is where the list of acceptable types is defined.  The inclusion of a type specific path (such as "Patient.deceasedBoolean" shall not be interpreted as constraining allowed types).
+1. Type choice elements are treated as being implicitly sliced by type with slice names as are visually displayed in the standard documentation.
+1. Paths to the type slices may directly use the type slice name.  For instance, an element in a profile with path "Patient.deceasedBoolean" constrains only boolean instances of the element. In other words, these elements are to be treated as identical and may not both appear in a single profile:
+
+```
+<element>
+	<path value="Patient.deceasedBoolean" />
+```
+
+and
+
+```
+<element>
+	<path value="Patient.deceased[x]" />
+	<name value="deceasedBoolean" />
+```
+
+In either cases, the generated identity for the element shall be: `Patient.deceased[x]:deceasedBoolean`
+
+This proposal is consistent with the standard in the following ways:
+1. 
