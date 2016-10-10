@@ -89,9 +89,10 @@ clearly pointing out that the type name from the path is not considered when par
 I propose the following clarifications:
 
 1. A type choice element must remain in the profile snapshot as-is and will be interpreted as applying to all instances of the element regardless of type.
-1. Limits to the acceptable list of types must be applied to the [x] element as this is where the list of acceptable types is defined.  The inclusion of a type specific path (such as "Patient.deceasedBoolean" shall not be interpreted as constraining allowed types).
-1. Type choice elements are treated as being implicitly sliced by type with slice names as are visually displayed in the standard documentation.
-1. Paths to the type slices may directly use the type slice name.  For instance, an element in a profile with path "Patient.deceasedBoolean" constrains only boolean instances of the element. In other words, these elements are to be treated as identical and may not both appear in a single profile:
+1. Limits to the acceptable list of types must be applied to the original "[x]" element as this is where the list of acceptable types is defined.  The inclusion of a type specific path (such as "Patient.deceasedBoolean" shall not be interpreted as constraining allowed types).
+1. Type choice elements are treated as being implicitly sliced by type with the slice names that are displayed in the standard documentation (e.g. deceasedBoolean is the boolean slice of deceased[x]).
+1. Constraints applied to a named type slice apply only to instances of that type.  For instance, an element in a profile with name "deceasedBoolean" constrains only boolean instances of the deceased[x] element.
+1. Paths to the type slices may directly use the type slice name.   In other words, these elements are to be treated as identical and may not both appear in a single profile:
 
 ```
 <element>
@@ -108,5 +109,13 @@ and
 
 In either cases, the generated identity for the element shall be: `Patient.deceased[x]:deceasedBoolean`
 
-This proposal is consistent with the standard in the following ways:
-1. 
+This proposal maintains consistency with the standard in the following ways:
+
+1. Element paths that appear in the base definition will continue to appear unaltered in the constraint profiles.
+1. Constraint of acceptable types happens via modification of the type list where it is defined with no additional implicit knowledge needed.
+
+Special handling that remains:
+
+1. Slice names for type choice elements are reserved.
+1. Types for slices are implied (deceasedBoolean has one type: boolean).
+1. Alternate forms for path vs. path+name are acceptable.
