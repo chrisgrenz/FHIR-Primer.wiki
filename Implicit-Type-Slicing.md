@@ -102,7 +102,8 @@ In either cases, the generated identity for the element SHALL be: `Patient.decea
 This proposal maintains consistency with the standard in the following ways:
 
 1. Element paths that appear in the base definition will continue to appear unaltered in the constraint profiles.
-1. Constraint of acceptable types happens via modification of the type list where it is defined with no additional implicit knowledge needed.
+1. Constraint of acceptable types happens via modification of the type list where it is defined (the [x] element) with no additional implicit knowledge needed.
+1. User-defined names for type slices needn't be created increasing clarity for all.
 
 Special handling that remains:
 
