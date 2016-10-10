@@ -49,7 +49,7 @@ Based on discussions with the core team, some expect this to remove deceased[x] 
 </element>
 ```
 
-This implies that using `deceasedBoolean` as the path has no effect on the type constraint.  In fact, this is allowed:
+This implies that using `deceasedBoolean` as the path has no effect on the type constraint.  In fact, this is currently allowed:
 
 ```.xml
 <element id="Patient.deceasedBoolean">
