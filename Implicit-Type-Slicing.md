@@ -101,12 +101,51 @@ In either cases, the generated identity for the element SHALL be: `Patient.decea
 
 This proposal maintains consistency with the standard in the following ways:
 
-1. Element paths that appear in the base definition will continue to appear unaltered in the constraint profiles.
+1. The root element (the [x] element) remains and continues to apply to all instances of the element regardless of type.
+1. Element paths (e.g. the [x] path) that appear in the base definition will continue to appear unaltered in the constraint profiles.
 1. Constraint of acceptable types happens via modification of the type list where it is defined (the [x] element) with no additional implicit knowledge needed.
-1. User-defined names for type slices needn't be created increasing clarity for all.
+1. User-defined names for type slices needn't be created increasing clarity for all.  E.g. the name for the boolean slice is deceasedBoolean *always* and not some user-defined name.
+1. Normal slice handling/validation can be applied to all type-choice elements with profile constraints.
 
 Special handling that remains:
 
 1. Slice names for type choice elements are reserved.
 1. Types for slices are implied (deceasedBoolean has one type: boolean).
 1. Alternate forms for path vs. path+name are acceptable.
+
+Once clarified, the snapshot for:
+
+```.xml
+<element>
+	<path value="Patient.deceasedBoolean"/>
+	<min value="1"/>
+</element>
+```
+
+can be unambiguously generated as:
+
+```.xml
+<element id="Patient.deceased[x]">
+...snip..
+	<path value="Patient.deceased[x]" />
+	<min value="0" />
+	<max value="1" />
+	<type>
+		<code value="boolean"/>
+	</type>
+	<type>
+		<code value="dateTime"/>
+	</type>
+	...snip...
+</element>
+<element id="Patient.deceased[x]:deceasedBoolean">
+	<path value="Patient.deceased[x]" />
+	<name value="deceasedBoolean" />
+	<min value="1" />
+	<max value="1" />
+	<type>
+		<code value="boolean"/>
+	</type>
+...snip...
+</element>
+```
