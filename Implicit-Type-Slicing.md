@@ -27,7 +27,8 @@ Today, adding this element to a differential is legal in the reference implement
 <element>
 	<path value="Patient.deceasedBoolean"/>
 	<min value="1"/>
-</element>```
+</element>
+```
 
 Based on discussions with the core team, some expect this to remove deceased[x] from the snapshot in place of deceasedBoolean and/or limit the type list to only boolean.  However, the reference implementation produces this snapshot element:
 
