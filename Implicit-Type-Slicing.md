@@ -1,6 +1,6 @@
 In FHIR elements may be defined using a type choice; the element is named with a "[x]" suffix and the possible type expansions of the element are listed.  This can be seen in the [Patient resource's](http://hl7.org/fhir/patient.html#resource) deceased[x] element.
 
-In the profile for Patient, this element definition is included:
+In the DSTU1+ profile for Patient, this element definition is included:
 
 ```.xml
 <element>
@@ -19,9 +19,9 @@ In the profile for Patient, this element definition is included:
 </element>
 ```
 
-In subsequent constraint profiles, a profiler may choose to constrain this element either as a type choice (changing cardinality for instance) or may choose to focus on one or the other type.  How this happens is where the clarity is compromised.
+In constraint profiles, a profiler may choose to constrain this element either as a type choice (changing cardinality for instance) or may choose to focus on one or the other type.  How this happens is where the clarity is compromised.
 
-Today, adding this element to a differential is legal:
+Today, adding this element to a differential is legal in the reference implementation (as accessed 10-Oct-2016 at http://fhir3.healthintersections.com.au/open):
 
 ```.xml
 <element>
@@ -37,12 +37,7 @@ Based on discussions with the core team, some expect this to remove deceased[x] 
 	<short value="Indicates if the individual is deceased or not"/>
 ...snip...
 	<min value="1"/>
-	<max value="1"/>
-	<base>
-		<path value="Patient.deceased[x]"/>
-		<min value="0"/>
-		<max value="1"/>
-	</base>
+...snip...
 	<type>
 		<code value="boolean"/>
 	</type>
@@ -70,14 +65,9 @@ and produces:
 ```.xml
 <element id="Patient.deceased[x]">
 	<path value="Patient.deceasedDateTime"/>
-...snip
+...snip...
 	<min value="1"/>
-	<max value="1"/>
-	<base>
-		<path value="Patient.deceased[x]"/>
-		<min value="0"/>
-		<max value="1"/>
-	</base>
+...snip...
 	<type>
 		<code value="dateTime"/>
 	</type>
@@ -107,7 +97,7 @@ and
 	<name value="deceasedBoolean" />
 ```
 
-In either cases, the generated identity for the element shall be: `Patient.deceased[x]:deceasedBoolean`
+In either cases, the generated identity for the element SHALL be: `Patient.deceased[x]:deceasedBoolean`
 
 This proposal maintains consistency with the standard in the following ways:
 
