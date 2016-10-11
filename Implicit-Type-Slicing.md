@@ -80,11 +80,12 @@ clearly pointing out the lack of clarity when interpreting the standard.
 ## Proposal
 
 I propose the following:
+
 1. Type choice elements (e.g. element[x]) will remain in the snapshot with the identical path and will be interpreted as applying to all instances of the element regardless of type (as it does in the base definition).
 1. Limits to the acceptable list of types must be applied to the original "[x]" element by restating the type list for that element.  The inclusion of a type specific path (such as "Patient.deceasedBoolean") shall not be interpreted as constraining allowed types.
 1. Type choice elements are treated as being implicitly sliced by type with the slice names that are displayed in the standard documentation (e.g. deceasedBoolean is the boolean slice of deceased[x]).
 1. Constraints applied to a named type slice apply only to instances of that type.
-1. Paths to the type slices may directly use the type slice name.   In other words, these elements are to be treated as identical and may not both appear in a single profile:
+1. Paths to the type slices may directly use the type slice name.   In other words, these elements are to be treated as equivalent and may not both appear in a single profile:
 
 ```
 <element>
@@ -191,7 +192,7 @@ Also valid in explicit type slice system.
     </element>
 
 #### Explicit Type Slice
-Note: deathFlag and deathDate could be assigned to any value.  Path for type slices may be deceased[x] or use the type form (deceasedBoolean).
+Note: deathFlag and deathDate names could be set to any value.  Path for type slices may be deceased[x] or use the type form (deceasedBoolean).
 
     <element>
       <path value="Patient.deceased[x]" />
