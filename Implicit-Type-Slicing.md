@@ -157,7 +157,8 @@ can be unambiguously generated as:
 
 # Compare the Approaches
 
-## Limit to boolean type, and make the element mandatory.
+## Scenario 1
+_Limit to boolean type, and make the element mandatory._
 
 #### Implicit Type Slice
 Also valid in explicit type slice system.
@@ -177,7 +178,8 @@ Also valid in explicit type slice system.
       <min value="1" />
     </element>
 
-## Label boolean type differently than datetime type, and disallow asserting of "not deceased"
+## Scenario 2
+_Label boolean type differently than datetime type, and disallow asserting of "not deceased"_
 
 #### Implicit Type Slice
 
@@ -211,6 +213,7 @@ Note: deathFlag and deathDate names could be set to any value.  Path for type sl
       </type>
     </element>
     <element>
+      <!-- [x] form or type form acceptable as path -->
       <path value="Patient.deceasedDateTime" />
       <name value="deathDate" />
       <label value="Date on which patient died." />
