@@ -163,6 +163,7 @@ _Limit to boolean type, and make the element mandatory._
 #### Implicit Type Slice
 Also valid in explicit type slice system.
 
+```.xml
     <element>
       <path value="Patient.deceased[x]" />
       <min value="1" />
@@ -170,19 +171,22 @@ Also valid in explicit type slice system.
         <code value="boolean" />
       </type>
     </element>
+```
 
 #### Explicit Type Slice
 
+```.xml
     <element>
       <path value="Patient.deceasedBoolean" />
       <min value="1" />
     </element>
-
+```
 ## Scenario 2
 _Label boolean type differently than datetime type, and disallow asserting of "not deceased"_
 
 #### Implicit Type Slice
 
+```.xml
     <element>
       <path value="Patient.deceasedBoolean" />
       <label value="Conveys knowledge of patient's death when death date is unknown." />
@@ -192,10 +196,12 @@ _Label boolean type differently than datetime type, and disallow asserting of "n
       <path value="Patient.deceasedDateTime" />
       <label value="Date on which patient died." />
     </element>
+```
 
 #### Explicit Type Slice
 Note: deathFlag and deathDate names could be set to any value.  Path for type slices may be deceased[x] or use the type form (deceasedBoolean).
 
+```.xml
     <element>
       <path value="Patient.deceased[x]" />
       <slicing>
@@ -221,3 +227,4 @@ Note: deathFlag and deathDate names could be set to any value.  Path for type sl
         <code value="datetime" />
       </type>
     </element>
+```
