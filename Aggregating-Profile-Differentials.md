@@ -34,6 +34,11 @@ These are arrays that are accumulated up the refines lineage with the "most base
 ## Overwriting Elements ##
 Element take the value of the profile closest in lineage to the profile being snapshot.  In the case of values prefixed with "...", the resulting value is the closest value without a "..." prefix concatenated by all children values with "...".
 
+In the case where there is both a base refines and a type profile:
+* IF the element is the root of a slice, the type profile lineage is dominant.
+* Otherwise, the base profile lineage is dominant.
+Aggregating (...) will NOT jump between the type and base lineages.
+
 * label
 * short
 * definition
