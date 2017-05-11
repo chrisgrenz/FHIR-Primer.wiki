@@ -1,3 +1,11 @@
+UPDATE: [GF#12259](http://gforge.hl7.org/gf/project/fhir/tracker/?action=TrackerItemEdit&tracker_item_id=12259&start=25) closes this issue and will be included in STU4.
+
+* element[x] elements are implicitly sliced by type.
+* An element with path/id of elementType is a constraint only on the type named and has no impact on other types.
+* Limiting what types are acceptable must be accomplished limiting the type list on the element[x] element.
+
+***
+
 In FHIR elements may be defined using a type choice; the element is named with a "[x]" suffix and the possible type expansions of the element are listed.  This can be seen in the [Patient resource's](http://hl7.org/fhir/patient.html#resource) deceased[x] element.
 
 In the DSTU1+ profile for Patient, this element definition is included:
