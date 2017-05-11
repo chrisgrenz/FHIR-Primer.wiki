@@ -9,3 +9,7 @@
 * [Simple Extensions](https://github.com/chrisgrenz/FHIR-Primer/wiki/Example-Simple-Extension)
 * [Complex Extensions](https://github.com/chrisgrenz/FHIR-Primer/wiki/Example-Complex-Extension)
 * [Composite Extensions](https://github.com/chrisgrenz/FHIR-Primer/wiki/Example-MultiSource-Extensions)
+
+## Snapshots
+* [Element Lineage](https://github.com/chrisgrenz/FHIR-Primer/wiki/Snapshots-Determining-Refines)
+* [Aggregating Elements](https://github.com/chrisgrenz/FHIR-Primer/wiki/Aggregating-Profile-Differentials)
