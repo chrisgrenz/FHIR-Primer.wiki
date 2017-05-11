@@ -3,7 +3,7 @@
 * [Profiled FHIR](https://github.com/chrisgrenz/FHIR-Primer/wiki/Profiled-FHIR)
 * [Predictable Resource Redaction](https://github.com/chrisgrenz/FHIR-Primer/wiki/Predictable-Resource-Redaction)
 * [Resource Patching](https://github.com/chrisgrenz/FHIR-Primer/wiki/PATCH-with-Profiles)
-* [Search by Profile](https://github.com/chrisgrenz/FHIR-Primer/wiki/Profile-Governed-API#search-by-profile)
+* [Search by Profile](https://github.com/chrisgrenz/FHIR-Primer/wiki/Search-by-Profile)
 
 ## Extension Examples
 * [Simple Extensions](https://github.com/chrisgrenz/FHIR-Primer/wiki/Example-Simple-Extension)
