@@ -33,9 +33,12 @@ If combined with [search by profile](https://github.com/chrisgrenz/FHIR-Primer/w
 
 1. Read resources are guaranteed to be compliant with the specified profile. A resource that cannot be redacted to be compliant will return a HTTP 403 Forbidden.
 2. Resources are redacted as follows:
-  * Elements or slices with max=0 are removed from the resource.
-  * Elements with max > 0 but not * are included if the instance has <= that number of element instances.
-  * Elements with > max instances and an ordered slicing are redacted to the first max # of instances.
-  * Elements with > max instances and no ordering create an error (the server will not silently sample an unordered list)
-3. Profiles that redact modifier elements must be tagged with the SUBSETTED tag.  Resources redacted using a SUBSETTED profile will themselves be tagged SUBSETTED.  Resources redacted with non-SUBSETTED profiles will *not* be tagged SUBSETTED.
-
+    * Elements or slices with max=0 are removed from the resource.
+    * Elements with max > 0 but not * are included if the instance has <= that number of element instances.
+    * Elements with > max instances and an ordered slicing are redacted to the first max # of instances.
+    * Elements with > max instances and no ordering create an error (the server will not silently sample an unordered list)
+3. Use of SUBSETTED:
+    * Profiles that redact modifier elements must be tagged with the SUBSETTED tag.
+    * Profiles that redact elements required in the base profile must be tagged with SUBSETTED.
+    * Resources redacted using a SUBSETTED profile will themselves be tagged SUBSETTED.
+    * Resources redacted with non-SUBSETTED profiles will *not* be tagged SUBSETTED.
