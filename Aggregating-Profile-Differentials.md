@@ -44,7 +44,7 @@ Element take the value of the profile closest in lineage to the profile being sn
 Use the most restrictive value in the lineage.
 * min - the greatest value in the lineage is taken except at the root of a new slice where zero is assumed.
 * max - the minimum value in the lineage.  May be impacted by SUBSETTED rules of [resource redaction](https://github.com/chrisgrenz/FHIR-Primer/wiki/Predictable-Resource-Redaction), [GF#8806](http://gforge.hl7.org/gf/project/fhir/tracker/?action=TrackerItemEdit&tracker_item_id=8806)
-* pattern[x]
+* pattern[x] - may be replaced by a compatible fixed[x].
 * minValue[x]
 * maxValue[x]
 * maxLength
