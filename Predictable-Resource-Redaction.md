@@ -24,7 +24,10 @@ This is especially important in situations where the number of extensions may be
 Clients may include the _profile query parameter in all ReST API calls. Omitting the _profile parameter causes the server to act in the base HL7 resource context for the resource type (http://hl7.org/fhir/StructureDefinition/Patient for the Patient resource type).
 
 Example call:
-`GET /Patient?_profile=http://example.com/my-narrow-patient-profile`
+
+`GET /Patient/42?_profile=http://example.com/my-narrow-patient-profile`
+
+If combined with [search by profile](https://github.com/chrisgrenz/FHIR-Primer/wiki/Search-by-Profile) an entire searchset would be impacted by this directive (see the search by profile page for modifiers governing search vs. format profiles).
 
 ## Rules ##
 
