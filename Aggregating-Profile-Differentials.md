@@ -13,13 +13,23 @@ These elements define the position of the element in the profile.
 Once defined, these elements may not be modified by constraint profiles.
 
 * representation
-* 
+* base - root of the lineage for the element. Cannot be specified in differential.
+* contentReference - creates a recursion and cannot be modified.
+* defaultValue[x]
+* meaningWhenMissing
+* orderMeaning
+* fixed[x]
+* isModifier
+* isSummary
 
 ## Aggregating Elements ##
-These are arrays that are accumulated up the refines lineage.
+These are arrays that are accumulated up the refines lineage with the "most base" items appearing first.  Redundant instances are de-duplicated.
 
 * code
-* 
+* alias
+* example
+* constraint - deduplicate??
+* mapping
 
 ## Overwriting Elements ##
 Element take the value of the profile closest in lineage to the profile being snapshot.  In the case of values prefixed with "...", the resulting value is the closest value without a "..." prefix concatenated by all children values with "...".
@@ -30,6 +40,17 @@ Element take the value of the profile closest in lineage to the profile being sn
 * comment
 * requirements
 
-## Special Elements ##
+## Most Restrictive ##
+Use the most restrictive value in the lineage.
+* min - the greatest value in the lineage is taken except at the root of a new slice where zero is assumed.
+* max - the minimum value in the lineage.  May be impacted by SUBSETTED rules of [resource redaction](https://github.com/chrisgrenz/FHIR-Primer/wiki/Predictable-Resource-Redaction), [GF#8806](http://gforge.hl7.org/gf/project/fhir/tracker/?action=TrackerItemEdit&tracker_item_id=8806)
+* pattern[x]
+* minValue[x]
+* maxValue[x]
+* maxLength
+* mustSupport
+* binding - may be converted to aggregate by [GF#9195](http://gforge.hl7.org/gf/project/fhir/tracker/?action=TrackerItemEdit&tracker_item_id=9195&start=0) or its descendants.
 
+## Special Handling ##
 * slicing
+* type
