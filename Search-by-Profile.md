@@ -1,9 +1,13 @@
 Jump to: [Use Cases](#use-cases) | [Approach](#approach) | [API](#api)
 ***
 
-While not strictly required, a strength of the [Profile Governed API](https://github.com/chrisgrenz/FHIR-Primer/wiki/Profile-Governed-API) approach is a server's capability to return only resource conformant to the governing profile. In the security use case, this is required (all responses must conform to an authorized profile).
+A strength of the [Profile Governed API](https://github.com/chrisgrenz/FHIR-Primer/wiki/Profile-Governed-API) approach is a server's capability to return only resource conformant to the governing profile. In the security use case, this is required (all responses must conform to an authorized profile).
 
 ## Use Cases ##
+The primary motivation for the Profile Governed API is to enable clients and servers to communicate using profile defined semantics.  Technically, this requires the server to ensure that its communication with the client is in all cases conformant to the provided profile context.  In practice this means:
+
+1. **Consistent Abstraction** - Clients will generally use profiles (and collections of profiles/IGs) to govern their interactions with the server.  These profiles encapsulate and abstract the specifics of the profile.  For instance, a "HIE Patient" may be one with an included HIE identifier (slicing Patient.identifier by identifier.system and a min=1 slice for the HIE's identifier system).  While in this case the search could be accomplished via normal search parameters (`?identifier=http://hie.com/idsystem|`) it would break the abstraction and require the client to parse the profile.  In non-trivial cases, the profile may not be convertible directly to search parameters.
+1. **Profile based Authorization** - Searches by a client are always limited by authorized profiles.  For example, a client authorized only to read lipid panel observations (as defined by a lipid panel Observation profile) may only search within this context and the server needs a mechanism to enforce this policy at scale.
 
 ## Approach ##
 While the current validation machinery can perform this on an instance-by-instance basis, large scale validation of instance conformance to a new profile is daunting. We've approached this by:
