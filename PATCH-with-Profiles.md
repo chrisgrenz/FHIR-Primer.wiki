@@ -21,9 +21,9 @@ Definitions: "Hard" valid means valid as currently defined - required elements p
 1. The client MUST specify a profile to be used in the PATCH (the "PATCH profile").  This may either by via meta.profile (if unambiguous) or via an explicit query parameter.
 1. The PATCH resource provided MUST be "hard" valid according to the PATCH profile.
 1. The contents of the PATCH resource are then merged with the existing resource as follows:
-    1. Elements present (allowed) by the PATCH profile but not provided in the PATCHed resource are interpreted as a DELETE.  I.e. if the client is aware of the element and does NOT provide it, it has intentionally removed the element.
-    1. Single element elements provided are replaced.  E.g. Patient.gender would be replaced directly.
+    1. Non-repeating (max=1) elements provided are replaced.  E.g. Patient.gender would be replaced directly.
     1. Lists (arrays) of elements not part of a named slice are replaced in their entirety.  This applies to both repeating elements without a slicing discriminator and to sliced element instances not part of a named slice.
+    1. Elements present (allowed) by the PATCH profile but not provided in the PATCHed resource are interpreted as a DELETE.  I.e. if the client is aware of the element and does NOT provide it, it has intentionally removed the element.
     1. The list of profiles in meta.profile are merged from the existing and patched resource (see re-validation below).
 1. Following the merge, the resource is re-validated against:
     1. The PATCH profile - must be "soft" valid, e.g. the server must be able to return a resource redacted to match the specified profile.
