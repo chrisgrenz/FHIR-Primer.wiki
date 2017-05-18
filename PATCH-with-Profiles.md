@@ -1,27 +1,33 @@
-While there are a number of options for representation based patching of resources (JSON-Patch or XML-Patch), representation based patching doesn't leverage the FHIR type system and profiling to govern the PATCH; they simply manipulate the representation prior to update.
+_Updated for STU3 with PATCH support_
+
+With the STU3 release, FHIR [supports 3 patch flavors](http://hl7.org/fhir/http.html#patch): JSON-Patch, XML-Patch, and FHIRPath/Fluentpath patch. The first two are document path based patching and don't leverage the FHIR type system and profiling to govern the PATCH; they simply manipulate the representation prior to update.  FHIRPath patch supports grammar specific to the FHIR metamodel but also relies primarily on path defined delta operations.
 
 These approaches have value and could be added as a facade to any server, accessible using content negotiation with acceptable MIME types for the patch directive (the PATCH body).
 
-However, if one wants to govern the PATCH process using the FHIR type system, we propose the following.
+What this approach does not consider are these use cases/scenarios:
+
+1. An API contract for a specific server/client/user context may be some policy limited set of elements, and currently, the server may return this redacted resource to client silently.  A client updating the resource based on this redacted form will take into account only what it is given, and a server applying the update will need to determine how to handle the update.
+1. Policy may greatly limit the rights of a client to update only some elements of a record.  Current PATCH would allow the client to be specific about the update, but the specificity would not be in FHIR profile semantics but in document path form (e.g. `Patient.identifier:ssn` vs. `/Patient/identifier[type.coding.system.@value="http/.../ssn"]`), ignoring the important abstraction powers of profiling.  This is part of a larger issue of limited policy communication between server and client.
+1. While possible, constructing patch documents is significantly more complex than returning a modified version of a resource. Light clients will need additional code and/or libraries to do this practically and properly.
 
 ## Design Goals ##
-1. A client may write a resource with the elements of which it is aware (and no more) without removing elements of which it is unaware (due to security or other considerations).
-1. The resulting resource is valid according to the profiles asserted by the client (in the meta.profile section of the PATCHed resource).
+1. A client may write a resource with the elements of which it is aware (as relayed to it by the server), the server merging the elements into the resource in a predictable way.
+1. The resulting resource is valid according to the profiles asserted by the client (in the meta.profile section of the PATCHed resource).  I.e. the client cannot create a merged result not in line with its expectations.
 
 ## PATCH with Profile Rules ##
 
-Definitions: "Hard" valid means valid as currently defined. "Soft" valid means that the resource could be successfully redacted to a form that would be "hard" valid.
+Definitions: "Hard" valid means valid as currently defined - required elements present and disallowed elements not present. "Soft" valid means that the resource could be successfully [redacted](https://github.com/chrisgrenz/FHIR-Primer/wiki/Predictable-Resource-Redaction) to a form that would be "hard" valid.
 
-1. The client MUST specify a profile to be used in the PATCH (the "PATCH profile"). Currently, this may either by via meta.profile (if unambiguous) or via and explicit query parameter.
-1. The PATCHed resource MUST be "hard" valid according to the PATCH profile.
-1. The contents of the PATCHed resource are then merged with the existing resource as follows:
- 1. Elements present (allowed) by the PATCH profile but not provided in the PATCHed resource are interpreted as a DELETE.
- 1. Single element elements provided are replaced.  So Patient.gender is replaced directly.
- 1. Lists (arrays) of elements are replaced in their entirety.  This applies to both repeating elements without a slicing discriminator and to sliced element instances not part of a named slice.
-1. Profiles in meta.profile are merged from the existing and patched resource (see re-validation below).
+1. The client MUST specify a profile to be used in the PATCH (the "PATCH profile").  This may either by via meta.profile (if unambiguous) or via an explicit query parameter.
+1. The PATCH resource provided MUST be "hard" valid according to the PATCH profile.
+1. The contents of the PATCH resource are then merged with the existing resource as follows:
+    1. Elements present (allowed) by the PATCH profile but not provided in the PATCHed resource are interpreted as a DELETE.  I.e. if the client is aware of the element and does NOT provide it, it has intentionally removed the element.
+    1. Single element elements provided are replaced.  E.g. Patient.gender would be replaced directly.
+    1. Lists (arrays) of elements not part of a named slice are replaced in their entirety.  This applies to both repeating elements without a slicing discriminator and to sliced element instances not part of a named slice.
+    1. The list of profiles in meta.profile are merged from the existing and patched resource (see re-validation below).
 1. Following the merge, the resource is re-validated against:
- * The PATCH profile - must be "soft" valid, e.g. the server must be able to return a resource redacted to match the specified profile.
- * All profiles in the combined meta.profile list. Only "hard" valid profiles remain in the meta.profile list. Profiles not at least "soft" valid from the PATCHed resource are errors (the resulting resource MUST be "hard" valid when returned to the client using the PATCH profile).
+    1. The PATCH profile - must be "soft" valid, e.g. the server must be able to return a resource redacted to match the specified profile.
+    1. All profiles in the combined meta.profile list. Only "hard" valid profiles remain in the meta.profile list. Profiles not at least "soft" valid from the PATCH resource are errors; the server guarantees the merged document conforms to all claims made by the client.
 
 # Examples #
 
@@ -38,7 +44,7 @@ A valid Patient resource that also conforms to other profile(s).
 ```.xml
 <Patient xmlns="http://hl7.org/fhir">
 	<meta>
-		<!-- Assume versionId, lastUpdated, etc. -->
+		<!-- Snip versionId, lastUpdated, etc. -->
 		<profile value="http://hl7.org/fhir/StructureDefinition/Patient"/>
 		<profile value="http://example.com/fhir/SD/my-patient-profile"/>
 	</meta>
@@ -63,6 +69,7 @@ See [the original resource](#the-original-resource) for the pre-PATCH state.
 Remove (max=0) everything except gender.  A conformant document can contain nothing more than gender (and meta).
 
 ```.xml
+<url value="http://example.com/fhir/SD/patient-gender-only" />
 <differential>
 	<element>
 		<path value="Patient.implicitRules" />
@@ -161,7 +168,7 @@ Conformant to the above "patient-gender" profile and PATCHed using the same.
 ```.xml
 <Patient xmlns="http://hl7.org/fhir">
     <meta>
-        <profile value="http://hl7.org/fhir/StructureDefinition/Patient" />
+        <profile value="http://example.com/fhir/SD/patient-gender-only" />
     </meta>
     <gender value="other"/>
 </Patient>
@@ -175,7 +182,8 @@ ONLY the change to gender applied.
 	<meta>
 		<!-- Assume versionId, lastUpdated, etc. -->
 		<profile value="http://hl7.org/fhir/StructureDefinition/Patient"/>
-	</meta>
+		<profile value="http://example.com/fhir/SD/my-patient-profile"/>
+        </meta>
 	<telecom>
 		<system value="email"/>
 		<value value="testing.annet@example.com"/>
@@ -199,17 +207,14 @@ Includes repeating elements without a discriminator and all non-named slices of 
 Set everything max=0 except telecom, with NO slicing on telecom:
 
 ```.xml
+<url value="http://example.com/fhir/SD/patient-telecom-only" />
 <differential>
 	<element>
 		<path value="Patient.implicitRules" />
 		<max value="0" />
 	</element>
 ...etc. setting everything else to max=0 ...
-
 	<!-- No change to telecom -->
-	<element>
-		<path value="Patient.telecom" />
-	</element>
 </differential>
 ```
 
@@ -219,7 +224,7 @@ Conformant to the above PATCH profile and PATCHed using the same.
 ```.xml
 <Patient xmlns="http://hl7.org/fhir">
     <meta>
-        <profile value="http://hl7.org/fhir/StructureDefinition/Patient" />
+        <profile value="http://example.com/fhir/SD/patient-telecom-only" />
     </meta>
     <telecom>
 	<system value="email"/>
@@ -259,7 +264,7 @@ Conformant to the above PATCH profile (no discriminator) and PATCHed using the s
 ```.xml
 <Patient xmlns="http://hl7.org/fhir">
     <meta>
-        <profile value="http://hl7.org/fhir/StructureDefinition/Patient" />
+        <profile value="http://example.com/fhir/SD/patient-telecom-only" />
     </meta>
 </Patient>
 ```
@@ -280,13 +285,17 @@ Telecom entirely removed since the client was aware of the element (it was inclu
 </Patient>
 ```
 
-### The PATCH Document ###
+## Discriminated List ##
 Same scenario WITH discriminated telecom.
+
+### The PATCH Profile ###
+
+### The PATCH Document ###
 
 ```.xml
 <Patient xmlns="http://hl7.org/fhir">
     <meta>
-        <profile value="http://hl7.org/fhir/StructureDefinition/Patient" />
+        <profile value="http://example.com/fhir/SD/patient-telecom-discriminated" />
     </meta>
 </Patient>
 ```
