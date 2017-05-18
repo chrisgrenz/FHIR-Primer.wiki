@@ -99,66 +99,7 @@ Remove (max=0) everything except gender.  A conformant document can contain noth
 		<path value="Patient.identifier" />
 		<max value="0" />
 	</element>
-	<element>
-		<path value="Patient.active" />
-		<max value="0" />
-	</element>
-	<element>
-		<path value="Patient.name" />
-		<max value="0" />
-	</element>
-	<element>
-		<path value="Patient.telecom" />
-		<max value="0" />
-	</element>
-	<element>
-		<path value="Patient.birthDate" />
-		<max value="0" />
-	</element>
-	<element>
-		<path value="Patient.deceased[x]" />
-		<max value="0" />
-	</element>
-	<element>
-		<path value="Patient.address" />
-		<max value="0" />
-	</element>
-	<element>
-		<path value="Patient.maritalStatus" />
-		<max value="0" />
-	</element>
-	<element>
-		<path value="Patient.multipleBirth[x]" />
-		<max value="0" />
-	</element>
-	<element>
-		<path value="Patient.photo" />
-		<max value="0" />
-	</element>
-	<element>
-		<path value="Patient.contact" />
-		<max value="0" />
-	</element>
-	<element>
-		<path value="Patient.animal" />
-		<max value="0" />
-	</element>
-	<element>
-		<path value="Patient.communication" />
-		<max value="0" />
-	</element>
-	<element>
-		<path value="Patient.careProvider" />
-		<max value="0" />
-	</element>
-	<element>
-		<path value="Patient.managingOrganization" />
-		<max value="0" />
-	</element>
-	<element>
-		<path value="Patient.link" />
-		<max value="0" />
-	</element>
+	<!-- Snip ... everything set max=0 except gender. -->
 </differential>
 ```
 
@@ -209,12 +150,11 @@ Set everything max=0 except telecom, with NO slicing on telecom:
 ```.xml
 <url value="http://example.com/fhir/SD/patient-telecom-only" />
 <differential>
-	<element>
+	<element id="Patient.implicitRules">
 		<path value="Patient.implicitRules" />
 		<max value="0" />
 	</element>
-...etc. setting everything else to max=0 ...
-	<!-- No change to telecom -->
+	<!-- Etc...everything else to max=0 *except* telecom (no change to telecom). -->
 </differential>
 ```
 
@@ -289,8 +229,34 @@ Telecom entirely removed since the client was aware of the element (it was inclu
 Same scenario WITH discriminated telecom.
 
 ### The PATCH Profile ###
+Add a slicing with discriminator to telecom and declare slices.  Emails are not included in this profile (email slice is max=0).
 
+```.xml
+<url value="http://example.com/fhir/SD/patient-telecom-discriminated" />
+<differential>
+	<!-- Snip...everything to max=0 *except* telecom. -->
+	<element id="Patient.telecom">
+		<path value="Patient.telecom" />
+		<slicing>
+			<discriminator>
+				<type value="value" />
+				<path value="system" />
+			</discriminator>
+		</slicing>
+	</element>
+	<element id="Patient.telecom:email">
+		<path value="Patient.telecom" />
+		<sliceName value="email" />
+		<max value="0" />
+	</element>
+	<element id="Patient.telecom:email.system">
+		<path value="Patient.telecom.system" />
+		<fixedCode value="email" />
+	</element>
+</differential>
+```
 ### The PATCH Document ###
+No telecoms are included in the document.
 
 ```.xml
 <Patient xmlns="http://hl7.org/fhir">
@@ -301,7 +267,7 @@ Same scenario WITH discriminated telecom.
 ```
 
 ### The Result ###
-No-op since the client's payload doesn't match the discriminator values for the existing resources.
+Since emails are excluded from the profile, the server carries the email address forward from the original.  No other slice declarations are present, so all other telecom values are part of the known profile.  Since the patch document includes no telecoms, all telecoms (except the email) are removed from the resource.
 
 ```.xml
 <Patient xmlns="http://hl7.org/fhir">
@@ -315,10 +281,6 @@ No-op since the client's payload doesn't match the discriminator values for the 
 		<value value="testing.annet@example.com"/>
 		<use value="work"/>
 	</telecom>    
-	<telecom>
-		<system value="pager"/>
-		<value value="(404)345-9876"/>
-	</telecom>
 	<gender value="female"/>
 	<birthDate value="1963-12-26"/>
 </Patient>
