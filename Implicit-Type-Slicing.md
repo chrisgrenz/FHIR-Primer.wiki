@@ -1,10 +1,44 @@
-UPDATE: [GF#12259](http://gforge.hl7.org/gf/project/fhir/tracker/?action=TrackerItemEdit&tracker_item_id=12259&start=25) closes this issue and will be included in STU4.
+UPDATE: [GF#12259](http://gforge.hl7.org/gf/project/fhir/tracker/?action=TrackerItemEdit&tracker_item_id=12259) closes this issue and will be included in STU4.
 
 * element[x] elements are implicitly sliced by type.
-* An element with path/id of elementType is a constraint only on the type named and has no impact on other types.
+* An element with path:id of elementType (e.g. id of `Patient.deceased[x]:deceasedBoolean`) is a constraint only on the type named and has no impact on other types.
 * Limiting what types are acceptable must be accomplished limiting the type list on the element[x] element.
+* The path element must retain the value[x] form (e.g. `<path value="Patient.deceased[x]" />`) when referring to the typed slices (e.g. `<element id="Patient.deceased[x]:deceasedBoolean">`).  sliceName in type slices should use the appropriate typed form (e.g. `<sliceName value="deceasedBoolean">`).
 
 ***
+# Examples and Guidance Following [GF#12259](http://gforge.hl7.org/gf/project/fhir/tracker/?action=TrackerItemEdit&tracker_item_id=12259)
+
+### Limiting Allowable Types ###
+In STU4, limiting a value[x] element to a single type (here "boolean" only).  Limit types in this way works in all STUs and is consistent across them.
+
+```.xml
+<differential>
+    <element>
+        <path value="Patient.deceased[x]"/>
+        <type><code value="boolean" /></type>
+    </element>
+</differential>
+```
+
+### Constraining a Single Type ###
+In STU4 it is clear that value[x] elements have implicit (pre-existing) type slices.  To constrain a single type, simply refer to that slice.  In this example, all boolean type instances of deceased[x] must be "true".
+
+```.xml
+<differential>
+    <element id="Patient.deceased[x]:deceasedBoolean">
+        <path value="Patient.deceased[x]"/>
+        <sliceName value="deceasedBoolean" />
+        <fixedBoolean value="true" />
+    </element>
+</differential>
+```
+
+### Backwards Compatibility Issues ###
+Prior to [GF#12259](http://gforge.hl7.org/gf/project/fhir/tracker/?action=TrackerItemEdit&tracker_item_id=12259), interpretations of type slicing differed.  This is allowed in STU3 and prior:
+
+
+
+# Historical Context
 
 In FHIR elements may be defined using a type choice; the element is named with a "[x]" suffix and the possible type expansions of the element are listed.  This can be seen in the [Patient resource's](http://hl7.org/fhir/patient.html#resource) deceased[x] element.
 
