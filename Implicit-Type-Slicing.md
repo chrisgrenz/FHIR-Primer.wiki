@@ -1,15 +1,15 @@
 UPDATE: [GF#12259](http://gforge.hl7.org/gf/project/fhir/tracker/?action=TrackerItemEdit&tracker_item_id=12259) closes this issue and will be included in STU4.
 
-* element[x] elements are implicitly sliced by type.
+* value[x] elements are implicitly sliced by type. This slicing is immutable (a differential cannot declare a <slicing> on a value[x] element).
 * An element with path:id of elementType (e.g. id of `Patient.deceased[x]:deceasedBoolean`) is a constraint only on the type named and has no impact on other types.
-* Limiting what types are acceptable must be accomplished limiting the type list on the element[x] element.
+* Limiting what types are acceptable may only be accomplished by limiting the type list on the value[x] element.
 * The path element must retain the value[x] form (e.g. `<path value="Patient.deceased[x]" />`) when referring to the typed slices (e.g. `<element id="Patient.deceased[x]:deceasedBoolean">`).  sliceName in type slices should use the appropriate typed form (e.g. `<sliceName value="deceasedBoolean">`).
 
 ***
 # Examples and Guidance Following [GF#12259](http://gforge.hl7.org/gf/project/fhir/tracker/?action=TrackerItemEdit&tracker_item_id=12259)
 
 ### Limiting Allowable Types ###
-In STU4, limiting a value[x] element to a single type (here "boolean" only).  Limit types in this way works in all STUs and is consistent across them.
+In all versions, limiting a value[x] element to a single type (here "boolean" only).  Limit types in this way works in all STUs and is consistent across them.
 
 ```.xml
 <differential>
@@ -21,7 +21,7 @@ In STU4, limiting a value[x] element to a single type (here "boolean" only).  Li
 ```
 
 ### Constraining a Single Type ###
-In STU4 it is clear that value[x] elements have implicit (pre-existing) type slices.  To constrain a single type, simply refer to that slice.  In this example, all boolean type instances of deceased[x] must be "true".
+In STU4 it is now clear that value[x] elements have implicit (pre-existing) type slices.  To constrain a single type, simply refer to that slice.  In this example, all boolean type instances of deceased[x] must be "true".
 
 ```.xml
 <differential>
@@ -36,7 +36,7 @@ In STU4 it is clear that value[x] elements have implicit (pre-existing) type sli
 ### Backwards Compatibility Issues ###
 Prior to [GF#12259](http://gforge.hl7.org/gf/project/fhir/tracker/?action=TrackerItemEdit&tracker_item_id=12259), interpretations of type slicing differed.  These are my suggestions on how to interpret differential elements with a type named path, e.g. `<path value="Patient.deceasedBoolean" />.  Implementers have 2 general options:
 
-#### STU4+ Handling
+#### Option 1 - STU4+ Handling
 Interpret the type named path as a shorthand for the STU4+ handling.  In this case:
 
 ```.xml
@@ -60,7 +60,7 @@ is equivalent to
 
 and makes no statement about the deceased[x] element or the deceasedDateTime slice. This interpretation is consistent with the current guidance.
 
-#### Exclusive type interpretation ###
+#### Option 2 - Exclusive type interpretation ###
 The other option was chosen by some implementers in STU3 and prior with some inconsistencies in implementation (what led to this clarification).  In this option, 
 
 ```.xml
