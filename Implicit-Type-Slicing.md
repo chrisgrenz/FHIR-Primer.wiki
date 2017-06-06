@@ -34,9 +34,57 @@ In STU4 it is clear that value[x] elements have implicit (pre-existing) type sli
 ```
 
 ### Backwards Compatibility Issues ###
-Prior to [GF#12259](http://gforge.hl7.org/gf/project/fhir/tracker/?action=TrackerItemEdit&tracker_item_id=12259), interpretations of type slicing differed.  This is allowed in STU3 and prior:
+Prior to [GF#12259](http://gforge.hl7.org/gf/project/fhir/tracker/?action=TrackerItemEdit&tracker_item_id=12259), interpretations of type slicing differed.  These are my suggestions on how to interpret differential elements with a type named path, e.g. `<path value="Patient.deceasedBoolean" />.  Implementers have 2 general options:
 
+#### STU4+ Handling
+Interpret the type named path as a shorthand for the STU4+ handling.  In this case:
 
+```.xml
+<differential>
+    <element>
+        <path value="Patient.deceasedBoolean"/>
+    </element>
+</differential>
+```
+
+is equivalent to 
+
+```.xml
+<differential>
+    <element id="Patient.deceased[x]:deceasedBoolean>
+        <path value="Patient.deceased[x]" />
+        <sliceName value="deceasedBoolean"/>
+    </element>
+</differential>
+```
+
+and makes no statement about the deceased[x] element or the deceasedDateTime slice. This interpretation is consistent with the current guidance.
+
+#### Exclusive type interpretation ###
+The other option was chosen by some implementers in STU3 and prior with some inconsistencies in implementation (what led to this clarification).  In this option, 
+
+```.xml
+<differential>
+    <element>
+        <path value="Patient.deceasedBoolean"/>
+    </element>
+</differential>
+```
+
+is equivalent to 
+
+```.xml
+<differential>
+    <element id="Patient.deceased[x]>
+        <path value="Patient.deceased[x]" />
+        <type><code value="boolean"/></type>
+    </element>
+</differential>
+```
+
+meaning that the presence of a type named element makes the element exclusive to that type and any constraints applied apply to all instances of that element (since they're all now of the single type).  To achieve constraints on each of multiple types, an explicit slicing must be declared on deceased[x] with the @type discriminator.
+
+The presence of the @type special discriminator points to this interpretation, and implementers may choose this option as a result. However, since this is a rather corner case in profiling at this point, the implementer must consider current art vs. future compatibility when making their choice.
 
 # Historical Context
 
