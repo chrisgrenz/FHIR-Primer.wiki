@@ -30,6 +30,7 @@ These are arrays that are accumulated up the refines lineage with the "most base
 * example
 * constraint - deduplicate??
 * mapping
+* extension ??
 
 ## Overwriting Elements ##
 Element take the value of the profile closest in lineage to the profile being snapshot.  In the case of values prefixed with "...", the resulting value is the closest value without a "..." prefix concatenated by all children values with "...".
